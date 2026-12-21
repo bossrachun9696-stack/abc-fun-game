@@ -1,0 +1,20 @@
+{
+  "name": "Family Games Hub — เกมเด็กผจญภัย",
+  "short_name": "เกมเด็ก",
+  "description": "เกมผจญภัยเรียนรู้สำหรับเด็ก คณิตศาสตร์ ภาษาอังกฤษ ภาษาไทย สัตว์เลี้ยงคู่ใจ และร้านแลกรางวัล",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8fd8ff",
+  "theme_color": "#7c4dff",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

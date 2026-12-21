@@ -10,7 +10,10 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#2196f3">
+<meta name="theme-color" content="#7c4dff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
 
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Kanit:wght@300;400;600;800&family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
 
@@ -395,6 +398,204 @@
   .who-chip b { display:block; font-size:.9rem; line-height:1.1; } .who-chip small { display:block; font-size:.68rem; color:#999; }
   .who-av { width:34px; height:34px; border-radius:50%; background:#eee center/cover no-repeat; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; }
   .who-av.txt { background:linear-gradient(135deg,#ffd36e,#ff9f6e); color:#fff; font-weight:800; font-size:1.05rem; }
+
+  /* =========================================================
+   * ✨ V2 TOY-BOX 3D UI + 4 WORLD THEMES + PET + QUESTS + MINI-GAMES
+   * ========================================================= */
+  body[data-world="dino"] { --sky1: #7ae582; --sky2: #caffbf; --sky3: #ffe699; }
+  body[data-world="space"] { --sky1: #1e1b4b; --sky2: #4c1d95; --sky3: #1d4ed8; }
+  body[data-world="ocean"] { --sky1: #38bdf8; --sky2: #2dd4bf; --sky3: #a5f3fc; }
+  body[data-world="space"] .sky-deco span { opacity: 0.78; filter: drop-shadow(0 0 8px rgba(255,255,255,0.65)); }
+
+  .card, .math-box {
+    background: linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+    box-shadow: 0 10px 0 rgba(90, 60, 160, 0.16), 0 22px 44px rgba(59, 42, 90, 0.16), inset 0 2px 0 #fff;
+  }
+
+  /* 3D Candy Buttons */
+  .candy-green { background: linear-gradient(180deg, #5ce69b 0%, #20c997 100%) !important; color: #fff !important; box-shadow: 0 6px 0 #0ca678, inset 0 3px 0 rgba(255,255,255,0.4) !important; }
+  .candy-blue { background: linear-gradient(180deg, #5cc2ff 0%, #228be6 100%) !important; color: #fff !important; box-shadow: 0 6px 0 #1864ab, inset 0 3px 0 rgba(255,255,255,0.4) !important; }
+  .candy-orange { background: linear-gradient(180deg, #ffc04d 0%, #ff8811 100%) !important; color: #fff !important; box-shadow: 0 6px 0 #d96b00, inset 0 3px 0 rgba(255,255,255,0.4) !important; }
+  .candy-pink { background: linear-gradient(180deg, #ff85b3 0%, #f06595 100%) !important; color: #fff !important; box-shadow: 0 6px 0 #c2255c, inset 0 3px 0 rgba(255,255,255,0.4) !important; }
+  .candy-purple { background: linear-gradient(180deg, #b197fc 0%, #7c4dff 100%) !important; color: #fff !important; box-shadow: 0 6px 0 #5b2ce0, inset 0 3px 0 rgba(255,255,255,0.4) !important; }
+  .btn-hero-play {
+    background: linear-gradient(180deg, #4cc9f0 0%, #4361ee 100%);
+    color: #fff; font-size: 1.55rem; padding: 18px 20px; border-radius: 26px;
+    box-shadow: 0 7px 0 #2a3db5, 0 12px 24px rgba(67,97,238,0.34), inset 0 3px 0 rgba(255,255,255,0.45);
+    animation: heroPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes heroPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+  .btn-hero-play:active { animation: none; }
+
+  .stage-banner {
+    border-radius: 24px; padding: 14px 16px; margin: -6px 0 14px; color: #fff;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.12), inset 0 3px 0 rgba(255,255,255,0.35);
+  }
+  .stage-banner.math { background: linear-gradient(135deg, #4dabf7, #3b5bdb); }
+  .stage-banner.abc { background: linear-gradient(135deg, #ff922b, #ff6fae); }
+  .stage-banner.thai { background: linear-gradient(135deg, #38d9a9, #12b886); }
+  .stage-banner.mini { background: linear-gradient(135deg, #b197fc, #f06595); }
+
+  .info-pill-box {
+    font-size: 0.92rem; color: #5b4a7d; background: #f8f5ff; border: 2px dashed #d8c8ff;
+    border-radius: 18px; padding: 10px 14px; margin: 10px 0 14px; line-height: 1.5; font-weight: 600;
+  }
+
+  /* Animated SVG Mascot */
+  .owl-btn { background: none; border: none; box-shadow: none; width: 78px; height: 78px; padding: 0; margin: 0; flex-shrink: 0; cursor: pointer; }
+  .owl-btn:active { box-shadow: none !important; }
+  .owl-svg { width: 76px; height: 76px; overflow: visible; filter: drop-shadow(0 6px 8px rgba(108,60,233,0.22)); animation: bob 2.4s ease-in-out infinite; }
+  .owl-svg .owl-eye-lid { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: owlBlink 4.5s infinite; }
+  .owl-svg.jump { animation: owlJump 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes owlBlink { 0%,92%,100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+  @keyframes owlJump { 0%,100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-16px) scale(1.12); } 70% { transform: translateY(-4px) scale(0.96); } }
+
+  /* 3x4 Math Numpad */
+  .math-pad { display: grid; grid-template-columns: repeat(3, 74px); justify-content: center; gap: 10px; margin: 10px auto 6px; }
+  #mathPage .math-pad button.num { width: 74px; height: 64px; border-radius: 22px; margin: 0; padding: 0; font-size: 28px; box-shadow: 0 5px 0 rgba(90,60,160,0.16), inset 0 3px 0 rgba(255,255,255,0.65); }
+  .mini-exit-btn { width: auto; margin: 0; padding: 6px 12px; font-size: 0.85rem; border-radius: 14px; background: #fff; color: var(--purple); border: 2px solid #e6dcff; box-shadow: 0 3px 0 #e6dcff; }
+  .timer-chip { background: #fff4e6; color: #d9480f; border: 2px solid #ffd8a8; padding: 4px 12px; border-radius: 14px; font-size: 0.95rem; }
+  .step-dots { font-size: 1.25rem; letter-spacing: 3px; margin: 2px 0; }
+
+  /* Missing Letter Tiles */
+  .miss-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .miss-ch, .miss-blank {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 50px;
+    padding: 0 6px; border-radius: 14px; font-size: 2.1rem; font-weight: 800; font-family: var(--heading);
+  }
+  .miss-ch { background: #f3ecff; color: var(--purple); border: 3px solid #e0d1ff; box-shadow: 0 4px 0 #d6c2ff; }
+  .miss-blank { background: #fff3bf; color: #e8590c; border: 3px dashed #ff922b; box-shadow: 0 4px 0 #ffd8a8; animation: pulseBlank 1.4s ease-in-out infinite; }
+  .miss-space { width: 16px; }
+  @keyframes pulseBlank { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+  /* Floating +Star Pop */
+  .float-star {
+    position: fixed; pointer-events: none; z-index: 3200; font-family: var(--heading);
+    font-weight: 800; font-size: 1.65rem; color: #ff922b; text-shadow: 0 2px 0 #fff, 0 4px 12px rgba(255,146,43,0.45);
+    animation: floatStarUp 0.9s ease-out forwards;
+  }
+  @keyframes floatStarUp { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); } 30% { opacity: 1; transform: translate(-50%, -26px) scale(1.18); } 100% { opacity: 0; transform: translate(-50%, -82px) scale(0.95); } }
+
+  /* Resume Checkpoint Banner */
+  .resume-banner {
+    display: none; background: linear-gradient(135deg, #e6fcf5, #d0ebff); border: 3px solid #63e6be;
+    border-radius: 22px; padding: 12px 14px; margin: 10px 0 12px; text-align: left;
+    box-shadow: 0 5px 0 rgba(18,184,134,0.2);
+  }
+  .resume-banner.show { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .resume-banner .rb-txt { flex: 1; min-width: 150px; font-size: 0.9rem; font-weight: 700; color: #0b7285; }
+  .resume-banner .rb-acts { display: flex; gap: 6px; }
+  .resume-banner button { width: auto; margin: 0; padding: 7px 14px; font-size: 0.85rem; border-radius: 14px; }
+
+  /* 4-Tile Quick Row + Free Play Row */
+  .tile-row.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tile-row.four .tile { font-size: 0.82rem; padding: 11px 3px; border-radius: 20px; }
+  .tile-row.four .tile .ico { font-size: 1.65rem; }
+  .free-play-bar {
+    display: flex; align-items: center; gap: 6px; background: #f8f5ff; border: 2px solid #ebe1ff;
+    border-radius: 20px; padding: 8px 10px; margin: 10px 0 4px;
+  }
+  .free-play-bar small { font-weight: 700; color: #7950f2; white-space: nowrap; font-size: 0.78rem; }
+  .free-play-bar button {
+    flex: 1; margin: 0; padding: 7px 4px; font-size: 0.82rem; border-radius: 14px;
+    background: #fff; color: var(--ink); border: 2px solid #e5dbff; box-shadow: 0 3px 0 #e5dbff; font-weight: 700;
+  }
+
+  /* Study Pet Widget */
+  .pet-card {
+    background: linear-gradient(135deg, #fff9db 0%, #f3f0ff 100%);
+    border: 3px solid #ffe066; border-radius: 24px; padding: 12px 14px; margin: 12px 0 6px;
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    box-shadow: 0 5px 0 rgba(245,159,0,0.2);
+  }
+  .pet-stage-ico {
+    width: 66px; height: 66px; border-radius: 20px; background: #fff; border: 3px solid #ffd43b;
+    display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0;
+    box-shadow: 0 4px 0 #fcc419; cursor: pointer; position: relative; animation: bob 2.8s ease-in-out infinite;
+  }
+  .pet-stage-ico.eat { animation: owlJump 0.55s ease; }
+  .pet-info { flex: 1; min-width: 0; }
+  .pet-title { font-family: var(--heading); font-weight: 700; color: #5f3dc4; font-size: 1rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pet-badge { background: #fff3bf; color: #d9480f; font-size: 0.72rem; padding: 1px 8px; border-radius: 10px; border: 1.5px solid #ffd43b; }
+  .pet-sub { font-size: 0.75rem; color: #7a6b99; margin: 2px 0 5px; }
+  .pet-feed-btn {
+    width: auto; margin: 0; padding: 9px 12px; border-radius: 16px; font-size: 0.86rem; font-family: var(--heading);
+    background: linear-gradient(180deg, #ff8787, #fa5252); color: #fff; box-shadow: 0 4px 0 #c92a2a; white-space: nowrap; flex-shrink: 0;
+  }
+  .pet-feed-btn:disabled { background: #e9e4f2; color: #9a8fb0; box-shadow: 0 3px 0 #d6cfe4; }
+
+  /* Daily Quests & Treasure Chest */
+  .quest-card {
+    background: #fff; border: 3px solid #e5dbff; border-radius: 24px; padding: 12px 14px; margin: 12px 0 6px; text-align: left;
+  }
+  .quest-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .quest-head h3 { margin: 0; font-size: 1rem; color: var(--purple); }
+  .quest-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 14px; background: #faf8ff; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: #524370; }
+  .quest-row.done { background: #e6fcf5; color: #099268; }
+  .quest-row .q-st { margin-left: auto; font-weight: 800; font-size: 0.8rem; white-space: nowrap; }
+  .chest-btn {
+    margin: 6px 0 0; padding: 10px 14px; border-radius: 18px; font-family: var(--heading); font-size: 1rem;
+    background: linear-gradient(180deg, #ffd43b, #f08c00); color: #fff; box-shadow: 0 5px 0 #c96a00;
+  }
+  .chest-btn.ready { animation: chestWiggle 1.1s ease-in-out infinite; }
+  .chest-btn:disabled { background: #f1edf8; color: #9a8fb0; box-shadow: 0 3px 0 #dfd7ee; animation: none; }
+  @keyframes chestWiggle { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-2.5deg) scale(1.03); } 40% { transform: rotate(2.5deg) scale(1.03); } 60% { transform: rotate(-1.5deg); } 80% { transform: rotate(1.5deg); } }
+
+  /* Family Board */
+  .fam-board { background: linear-gradient(135deg, #f3f0ff, #fff0f6); border: 3px solid #e5dbff; border-radius: 22px; padding: 12px; margin: 12px 0 6px; text-align: left; }
+  .fam-board h3 { margin: 0 0 8px; font-size: 1rem; color: var(--purple); text-align: center; }
+  .fam-row { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 8px 10px; margin-bottom: 6px; font-weight: 700; box-shadow: 0 3px 0 rgba(90,60,160,0.06); }
+  .fam-row.me { border: 2px solid #ffd43b; background: #fffbea; }
+  .fam-row .rk { font-size: 1.25rem; width: 26px; text-align: center; }
+  .fam-row .av { font-size: 1.6rem; }
+  .fam-row .st { margin-left: auto; color: #e8590c; font-family: var(--heading); }
+
+  /* World Themes Modal */
+  .world-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .world-opt {
+    margin: 0; padding: 14px 8px; border-radius: 22px; color: #fff; font-family: var(--heading); font-weight: 700;
+    font-size: 1rem; border: 4px solid #fff; box-shadow: 0 5px 0 rgba(0,0,0,0.16); position: relative;
+  }
+  .world-opt .ico { display: block; font-size: 2.2rem; margin-bottom: 4px; }
+  .world-opt small { display: block; font-size: 0.74rem; opacity: 0.92; font-family: 'Kanit', sans-serif; }
+  .world-opt.sel { outline: 4px solid #ff922b; transform: scale(1.03); }
+  .world-opt.locked { filter: grayscale(0.85); opacity: 0.6; }
+
+  /* Mini-Games Arena */
+  .mini-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 12px 0; }
+  .mini-card {
+    display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; color: #fff; text-align: left;
+    margin: 0; box-shadow: 0 6px 0 rgba(0,0,0,0.16), inset 0 3px 0 rgba(255,255,255,0.35);
+  }
+  .mini-card .ico { font-size: 2.6rem; flex-shrink: 0; }
+  .mini-card b { display: block; font-family: var(--heading); font-size: 1.2rem; }
+  .mini-card small { display: block; opacity: 0.92; font-size: 0.84rem; margin-top: 2px; }
+  .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; perspective: 700px; }
+  .mem-card {
+    height: 88px; margin: 0; padding: 6px; border-radius: 18px; position: relative;
+    background: linear-gradient(135deg, #9775fa, #7950f2); color: #fff; font-size: 1.8rem;
+    box-shadow: 0 5px 0 #5f3dc4, inset 0 2px 0 rgba(255,255,255,0.4);
+    transition: transform 0.28s ease, background 0.2s; font-family: var(--heading);
+    display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; word-break: break-word;
+  }
+  .mem-card.open { background: #fff; color: var(--purple); border: 3px solid #b197fc; font-size: 0.95rem; font-weight: 700; box-shadow: 0 4px 0 #d0bfff; }
+  .mem-card.matched { background: #e6fcf5; color: #099268; border: 3px solid #38d9a9; font-size: 0.92rem; font-weight: 700; box-shadow: 0 3px 0 #96f2d7; transform: scale(0.96); }
+  .tt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .tt-btn { margin: 0; padding: 12px 4px; border-radius: 16px; background: #fff; border: 3px solid #d0ebff; color: #1971c2; font-family: var(--heading); font-size: 1.1rem; font-weight: 700; box-shadow: 0 4px 0 #a5d8ff; }
+  .tt-btn.sel { background: linear-gradient(180deg, #4dabf7, #228be6); color: #fff; border-color: #fff; box-shadow: 0 4px 0 #1864ab; }
+
+  /* Parent 7-Day 3D Chart */
+  .pz-chart { background: #fff; border-radius: 16px; padding: 12px 10px 8px; border: 2px solid #eee6ff; margin-top: 8px; }
+  .pz-chart-bars { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; height: 126px; padding-top: 22px; }
+  .pz-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .pz-bar-val { font-size: 0.72rem; font-weight: 800; color: #5f3dc4; margin-bottom: 3px; }
+  .pz-bar3d {
+    width: 100%; max-width: 32px; border-radius: 10px 10px 4px 4px; min-height: 4px;
+    background: linear-gradient(180deg, #ffd43b 0%, #ff922b 100%);
+    box-shadow: 3px 0 0 #d96b00, inset 0 2px 0 rgba(255,255,255,0.55); transition: height 0.5s ease;
+  }
+  .pz-bar3d.empty { background: #eee6ff; box-shadow: none; }
+  .pz-bar-lbl { font-size: 0.7rem; color: #8a7aa8; margin-top: 5px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -487,13 +688,14 @@
   <div id="portalPage" class="page">
     <div class="card" style="text-align: center; padding-top: 20px;">
       <div class="top-tools">
+        <button class="icon-btn" id="worldBtn" onclick="openWorldPicker()" title="เปลี่ยนธีมโลก">🌈</button>
         <button class="icon-btn" id="switchKidBtn" onclick="goRole()" title="เปลี่ยนคน" style="display:none;">🔄</button>
         <button class="icon-btn" id="sfxToggleBtn" onclick="toggleSfx()" title="เปิด/ปิดเสียงเอฟเฟกต์">🔔</button>
       </div>
 
       <div class="portal-top">
         <button class="avatar-bubble" id="portalAvatar" onclick="openAvatarPicker()" title="เปลี่ยนตัวละคร">👦</button>
-        <div style="flex:1; min-width:0; padding-right: 44px;">
+        <div style="flex:1; min-width:0; padding-right: 88px;">
           <div class="hello-name">สวัสดี <span id="portalName">ไดมอนด์</span>!</div>
           <div class="level-row">
             <span class="level-chip">Lv.<span id="levelNum">1</span></span>
@@ -504,8 +706,31 @@
       </div>
 
       <div class="mascot-row">
-        <button class="mascot" onclick="mascotTalk()" title="จิ้มเลย!">🦉</button>
-        <div class="speech" id="mascotSpeech">จิ้มนกฮูกดูสิ มีอะไรจะบอก!</div>
+        <button class="owl-btn" onclick="mascotTalk()" title="จิ้มน้องฮูกสิ!" aria-label="น้องนกฮูก">
+          <svg id="mascotSvg" class="owl-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="owlBodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient>
+              <linearGradient id="owlBellyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8d6"/><stop offset="100%" stop-color="#ffd43b"/></linearGradient>
+            </defs>
+            <ellipse cx="60" cy="108" rx="34" ry="7" fill="rgba(90,60,160,0.18)"/>
+            <path d="M28 42 L36 18 L52 34 Z" fill="#7c3aed"/>
+            <path d="M92 42 L84 18 L68 34 Z" fill="#7c3aed"/>
+            <ellipse cx="60" cy="66" rx="38" ry="38" fill="url(#owlBodyG)" stroke="#fff" stroke-width="4"/>
+            <ellipse cx="22" cy="70" rx="10" ry="18" transform="rotate(14 22 70)" fill="#5b21b6"/>
+            <ellipse cx="98" cy="70" rx="10" ry="18" transform="rotate(-14 98 70)" fill="#5b21b6"/>
+            <ellipse cx="60" cy="80" rx="23" ry="20" fill="url(#owlBellyG)"/>
+            <circle cx="46" cy="54" r="13" fill="#fff"/><circle cx="74" cy="54" r="13" fill="#fff"/>
+            <circle cx="48" cy="54" r="6.5" fill="#2b1b4d"/><circle cx="72" cy="54" r="6.5" fill="#2b1b4d"/>
+            <circle cx="50.5" cy="51" r="2.4" fill="#fff"/><circle cx="74.5" cy="51" r="2.4" fill="#fff"/>
+            <rect class="owl-eye-lid" x="33" y="41" width="26" height="26" rx="13" fill="#7c3aed"/>
+            <rect class="owl-eye-lid" x="61" y="41" width="26" height="26" rx="13" fill="#7c3aed"/>
+            <ellipse cx="32" cy="64" rx="6" ry="3.5" fill="#ff85b3" opacity="0.75"/>
+            <ellipse cx="88" cy="64" rx="6" ry="3.5" fill="#ff85b3" opacity="0.75"/>
+            <path d="M54 63 Q60 72 66 63 Q60 59 54 63 Z" fill="#ff9f1c"/>
+            <path d="M60 4 L64 13 L74 14 L67 20 L69 30 L60 25 L51 30 L53 20 L46 14 L56 13 Z" fill="#ffd43b" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </button>
+        <div class="speech" id="mascotSpeech">จิ้มน้องฮูกดูสิ มีอะไรจะบอก! 🌟</div>
       </div>
 
       <div class="score-hero">
@@ -520,30 +745,67 @@
           </div>
       </div>
 
+      <div id="resumeBanner" class="resume-banner">
+        <div class="rb-txt" id="resumeText">⛵ มีด่านที่เล่นค้างไว้!</div>
+        <div class="rb-acts">
+          <button class="candy-green" onclick="resumeAdventure()">▶ เล่นต่อ</button>
+          <button class="btn-back" style="padding:7px 10px;" onclick="discardCheckpoint()">เริ่มใหม่</button>
+        </div>
+      </div>
+
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
-        <h3 style="margin:0; color: var(--purple); font-size:1.15rem;">🗺️ ภารกิจวันนี้</h3>
+        <h3 style="margin:0; color: var(--purple); font-size:1.15rem;">🗺️ เกาะผจญภัยวันนี้</h3>
         <span class="streak-pill" id="streakPill">🔥 0 วันติด</span>
       </div>
       <div class="mission-map" id="missionMap">
-        <div class="mission-node"><div class="dot">🧮</div>คิดเลข</div>
+        <div class="mission-node"><div class="dot">🧮</div>เกาะคิดเลข</div>
         <div class="mission-path"></div>
-        <div class="mission-node"><div class="dot">🐰</div>ABC</div>
+        <div class="mission-node"><div class="dot">🐰</div>เกาะอังกฤษ</div>
         <div class="mission-path"></div>
-        <div class="mission-node"><div class="dot">🇹🇭</div>ภาษาไทย</div>
+        <div class="mission-node"><div class="dot">🇹🇭</div>เกาะไทย</div>
         <div class="mission-path"></div>
-        <div class="mission-node"><div class="dot">🏆</div>รับดาว!</div>
+        <div class="mission-node"><div class="dot">👑</div>หีบดาว!</div>
       </div>
-      <div class="today-done" id="todayDone" style="display:none;">🎉 วันนี้ทำภารกิจครบแล้ว เก่งมาก! (เล่นซ้ำได้นะ)</div>
+      <div class="today-done" id="todayDone" style="display:none;">🎉 วันนี้ทำภารกิจครบแล้ว เก่งมาก! (เล่นซ้ำเก็บดาวเพิ่มได้นะ)</div>
 
-      <button class="btn-main" style="background: linear-gradient(180deg,#4dabf7,#228be6); box-shadow: 0 6px 0 #1864ab; margin-bottom: 12px;" onclick="openMathGame()">
-          🚀 เริ่มผจญภัย!
+      <button class="btn-main btn-hero-play" style="margin-bottom: 12px;" onclick="openMathGame(false)">
+          🚀 เริ่มผจญภัย 3 ด่าน!
       </button>
 
-      <div class="tile-row">
-        <button class="tile" style="background: linear-gradient(180deg,#38d9a9,#20c997); box-shadow: 0 5px 0 #0ca678;" onclick="startPracticeFromPortal()"><span class="ico">📖</span>ฝึกศัพท์</button>
-        <button class="tile" style="background: linear-gradient(180deg,#ffa8a8,#ff6b6b); box-shadow: 0 5px 0 #e03131;" onclick="openReview('portalPage')"><span class="ico">🔁</span>ทบทวนคำผิด<span class="tag" id="reviewTag" style="display:none;"></span></button>
-        <button class="tile" style="background: linear-gradient(180deg,#ffd43b,#fab005); box-shadow: 0 5px 0 #e67700;" onclick="openShop()"><span class="ico">🛍️</span>ร้านรางวัล</button>
+      <div class="tile-row four">
+        <button class="tile candy-green" onclick="startPracticeFromPortal()"><span class="ico">📖</span>ฝึกศัพท์</button>
+        <button class="tile candy-pink" onclick="openReview('portalPage')"><span class="ico">🔁</span>ทบทวน<span class="tag" id="reviewTag" style="display:none;"></span></button>
+        <button class="tile candy-purple" onclick="openMiniHub()"><span class="ico">🎮</span>มินิเกม</button>
+        <button class="tile candy-orange" onclick="openShop()"><span class="ico">🛍️</span>ร้านรางวัล</button>
       </div>
+
+      <div class="free-play-bar" id="freePlayRow">
+        <small>🎯 ฝึกด่านเดียว:</small>
+        <button onclick="openFreeStage('math')">🧮 คณิต</button>
+        <button onclick="openFreeStage('abc')">🐰 อังกฤษ</button>
+        <button onclick="openFreeStage('thai')">🇹🇭 ไทย</button>
+      </div>
+
+      <div class="pet-card" id="petCard">
+        <div class="pet-stage-ico" id="petStageIco" onclick="openPetPicker()" title="เปลี่ยนสัตว์เลี้ยง">🥚</div>
+        <div class="pet-info">
+          <div class="pet-title"><span id="petNameDisplay">ไข่วิเศษ</span> <span class="pet-badge" id="petStageBadge">ขั้น 1/4</span></div>
+          <div class="pet-sub" id="petSubText">เล่นเกมหรือฝึกซ้อมเพื่อเก็บ 🍎 ขนมให้น้องโต!</div>
+          <div class="xp-track" style="height:10px;"><div class="xp-fill" id="petXpFill" style="background:linear-gradient(90deg,#51cf66,#20c997);"></div></div>
+        </div>
+        <button class="pet-feed-btn" id="petFeedBtn" onclick="feedPet()">🍎 ป้อน (0)</button>
+      </div>
+
+      <div class="quest-card" id="questCard">
+        <div class="quest-head">
+          <h3>🎁 ภารกิจรายวัน</h3>
+          <small id="questCountTxt" style="color:#8a7aa8; font-weight:700;">0/3</small>
+        </div>
+        <div id="questList"></div>
+        <button class="chest-btn" id="chestBtn" onclick="openDailyChest()" disabled>🔒 ทำภารกิจให้ครบเพื่อเปิดหีบสมบัติ!</button>
+      </div>
+
+      <div class="fam-board" id="familyBoard" style="display:none;"></div>
 
       <div class="sticker-shelf">
         <h3>🏅 สติกเกอร์สะสม <span id="stickerCount" style="font-size:0.85rem; color:#8a7aa8;"></span></h3>
@@ -601,20 +863,24 @@
       <div id="onlineIndicator" style="font-size:0.7rem; color:#ccc;">⚪ Check...</div>
     </div>
     <div class="card">
-      <h1>🐰 ด่านที่ 2: ABC Fun</h1>
-      <p style="color:#777; margin-bottom: 10px;">ลุยด่านสองเพื่อผ่านไปด่านสุดท้าย!</p>
+      <div class="stage-banner abc">
+        <div class="kid-modal-emoji" style="font-size:3.2rem; margin-bottom:2px;">🐰</div>
+        <h2 style="margin:0; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,0.16);">เกาะที่ 2: อังกฤษแสนสนุก</h2>
+        <div style="font-size:0.9rem; opacity:0.95; margin-top:2px;">ลุย 3 ช่วงสนุกๆ · ศัพท์เดี่ยว · แปลประโยค · ถาม-ตอบสนทนา</div>
+      </div>
       
-      <div style="background:#f9f9f9; padding:10px; border-radius:15px; margin-bottom:15px; display:flex; justify-content:center; align-items:center; gap:10px;">
-        <span>🔊 เสียง:</span>
-        <button id="soundToggle" onclick="toggleSound()" style="width:auto; padding:5px 20px; font-size:1rem; margin:0;">เปิด</button>
+      <div style="background:#f8f5ff; padding:10px 14px; border-radius:18px; margin-bottom:12px; display:flex; justify-content:center; align-items:center; gap:10px; border:2px solid #ebe1ff;">
+        <span style="font-weight:700; color:var(--purple);">🔊 เสียงอ่าน:</span>
+        <button id="soundToggle" onclick="toggleSound()" style="width:auto; padding:6px 18px; font-size:0.95rem; margin:0;">เปิด</button>
       </div>
 
       <div id="loadingStatus" style="color: orange; font-style: italic; margin-bottom: 5px; font-size: 0.9rem;">กำลังโหลดข้อมูล...</div>
 
-      <p style="color:red; font-weight:bold; font-size:0.85rem; margin-top:15px; background:#ffebee; padding:10px; border-radius:10px;">⚠️ ภารกิจใหม่: แบ่งเล่น 3 ช่วง! ศัพท์เดี่ยว 2.5 นาที, แปลประโยค 2.5 นาที และถาม-ตอบสนทนา 2.5 นาที!</p>
+      <div class="info-pill-box">✨ แบ่งเล่น 3 ช่วง ช่วงละ 2.5 นาที! ฟังเสียงให้ชัดแล้วเลือกคำตอบกันเลย 🎧</div>
 
-      <button class="btn-practice" id="abcReviewBtn" style="display:none; background: linear-gradient(180deg,#ffa8a8,#ff6b6b); box-shadow: 0 6px 0 #e03131; margin-bottom: 12px;" onclick="openReview('homePage')">🔁 อุ่นเครื่อง: ทบทวนคำที่เคยผิดก่อน</button>
-      <button class="btn-main" onclick="startGame()">🚀 เริ่มเกม (ด่านคำศัพท์เดี่ยวก่อน)</button>
+      <button class="btn-practice candy-pink" id="abcReviewBtn" style="display:none; margin-bottom: 10px;" onclick="openReview('homePage')">🔁 อุ่นเครื่อง: ทบทวนคำที่เคยผิดก่อน</button>
+      <button class="btn-main candy-orange" onclick="startGame()">🚀 เริ่มลุยเกาะอังกฤษ!</button>
+      <button class="btn-back" style="width:100%; margin-top:10px;" onclick="freePlayMode=null; showPage('portalPage')">🏠 กลับเมนูหลัก</button>
     </div>
   </div>
 
@@ -647,7 +913,8 @@
   </div>
 
   <div id="gamePage" class="page">
-    <div class="game-header">
+    <div class="game-header" style="gap:8px;">
+      <button class="mini-exit-btn" onclick="confirmExitGame('gamePage')">⬅ ออก</button>
       <div class="timer-box">⏳ <span id="timerDisplay">🔤 ศัพท์ 02:30</span></div>
       <div class="score-box">⭐ <span id="liveScore">0</span></div>
     </div>
@@ -663,29 +930,33 @@
 
   <div id="bridgePage" class="page">
     <div class="card" style="margin-top:20px;">
-        <h2 style="color:#2196f3; font-size:2.5rem;">🎊 จบด่าน 2 ABC!</h2>
-        <p>สะสมแต้มภาษาอังกฤษไว้ได้: <b style="color:#e65100; font-size:1.8rem;">+<span id="bridgeAbcScore">0</span></b> ดาว</p>
-        <div style="background:#fff3e0; padding:15px; border-radius:15px; margin:20px 0; color:#d32f2f; font-size:1rem; font-weight:bold; border: 2px dashed #ffb74d;">
-            ⚠️ ด่านสุดท้ายแล้ว! ลุยด่านภาษาไทยเพื่อบันทึกคะแนนทั้งหมด
+        <div class="kid-modal-emoji">🎉</div>
+        <h2 style="color:var(--purple); font-size:2.1rem; margin:0;">ผ่านเกาะที่ 2 อังกฤษแล้ว!</h2>
+        <p style="font-size:1.15rem;">สะสมแต้มภาษาอังกฤษได้ <b style="color:#e65100; font-size:1.9rem;">+<span id="bridgeAbcScore">0</span> ⭐</b></p>
+        <div class="info-pill-box" style="background:#e6fcf5; border-color:#96f2d7; color:#099268;">
+            💾 เซฟความคืบหน้าไว้ให้แล้ว! เหลือเกาะสุดท้าย <b>ภาษาไทย</b> เพื่อเปิดหีบรับดาวทั้งหมด! 🏆
         </div>
-        <button class="btn-main" style="background:#4caf50; box-shadow: 0 5px 0 #388e3c; padding:15px; font-size:1.5rem;" onclick="prepThaiGame()">➡️ ลุยด่าน 3: ภาษาไทย</button>
+        <button class="btn-main candy-green" style="padding:16px; font-size:1.45rem;" onclick="prepThaiGame()">⛵ ไปเกาะที่ 3: ภาษาไทย!</button>
     </div>
   </div>
 
   <div id="thaiPage" class="page">
-    <div class="game-header">
-      <div class="timer-box" style="font-size:1.2rem;">ข้อที่: <span id="thaiQNum">1/15</span></div>
+    <div class="game-header" style="gap:8px;">
+      <button class="mini-exit-btn" onclick="confirmExitGame('thaiPage')">⬅ ออก</button>
+      <div class="timer-box" style="font-size:1.1rem;">ข้อที่ <span id="thaiQNum">1/15</span></div>
       <div class="score-box" style="background:#34c78a; box-shadow: 0 4px 0 #22a06b;">⭐ <span id="thaiLiveScore">0</span></div>
     </div>
     <div class="bar-track"><div class="bar-fill progress" id="thaiProgressBar" style="width:0%"></div></div>
     <div class="card">
       <div class="combo-badge" id="thaiComboBadge">🔥 x2</div>
-      <h2 style="color:#4caf50; margin-top:0;">🇹🇭 ด่าน 3: เขียนตามคำบอก</h2>
+      <div class="stage-banner thai" style="padding:10px 14px; margin-top:4px;">
+        <h2 style="color:#fff; margin:0; font-size:1.45rem;">🇹🇭 เกาะที่ 3: เขียนตามคำบอก</h2>
+      </div>
       
-      <div id="thaiScrambledHint" style="font-size: 1.8rem; color: #e65100; font-weight: bold; margin-bottom: 15px; background: #fff3e0; padding: 10px; border-radius: 15px; border: 2px dashed #ffb74d;">
+      <div id="thaiScrambledHint" style="font-size: 1.7rem; color: #e65100; font-weight: bold; margin-bottom: 14px; background: #fff4e6; padding: 10px; border-radius: 18px; border: 2px dashed #ffc078;">
           </div>
 
-      <button class="btn-sound" style="background:#81c784; box-shadow: 0 4px 0 #4caf50;" onclick="speak(currentThaiWord, 'th-TH')">🔊 ฟัง</button>
+      <button class="btn-sound candy-green" onclick="speak(currentThaiWord, 'th-TH')">🔊 ฟังเสียงคำ</button>
       
       <div id="thaiInputBox" class="thai-input-container">
         </div>
@@ -693,8 +964,13 @@
       <div id="thaiKeyboard" class="thai-keyboard-container">
         </div>
       
-      <button class="btn-main" style="background:#ff9800; box-shadow: 0 5px 0 #e65100; margin-top:20px;" onclick="checkThaiAnswer()">ส่งคำตอบ</button>
+      <button id="thaiSubmitBtn" class="btn-main candy-orange" style="margin-top:18px;" onclick="checkThaiAnswer()">✅ ส่งคำตอบ</button>
     </div>
+  </div>
+
+  <!-- 🎮 หน้ามินิเกมเสริมความสนุก -->
+  <div id="miniPage" class="page">
+    <div class="card" id="miniContent"></div>
   </div>
 
   <div id="resultPage" class="page">
@@ -858,6 +1134,26 @@
     </div>
 </div>
 
+<!-- 🌍 เลือกธีมโลกผจญภัย -->
+<div id="worldModal" class="modal-overlay" onclick="if(event.target.id==='worldModal') closeWorldPicker()">
+    <div class="modal-box" style="border-color: var(--purple);">
+        <button class="close-modal-btn" onclick="closeWorldPicker()">✕</button>
+        <h2 style="color:var(--purple); margin:0;">🌍 เลือกธีมโลกของหนู</h2>
+        <p style="font-size:0.85rem; color:#8a7aa8; margin:4px 0 0;">สะสมดาวเพื่อปลดล็อกโลกใหม่ๆ!</p>
+        <div class="world-grid" id="worldGrid"></div>
+    </div>
+</div>
+
+<!-- 🐣 เลือกสัตว์เลี้ยงคู่ใจ -->
+<div id="petModal" class="modal-overlay" onclick="if(event.target.id==='petModal') closePetPicker()">
+    <div class="modal-box" style="border-color: #ffd43b;">
+        <button class="close-modal-btn" onclick="closePetPicker()">✕</button>
+        <h2 style="color:#e8590c; margin:0;">🐣 สัตว์เลี้ยงคู่ใจ</h2>
+        <p style="font-size:0.85rem; color:#8a7aa8; margin:4px 0 0;">เลือกน้องที่ชอบ แล้วเก็บ 🍎 ขนมมาป้อนให้น้องโต 4 ขั้น!</p>
+        <div class="world-grid" id="petGrid"></div>
+    </div>
+</div>
+
 <script>
 /**********************************************
  * CONFIGURATION & GLOBALS
@@ -1000,16 +1296,29 @@ function showPraise(text) {
 
 // เรียกตอนตอบถูก/ผิด (เพิ่มลูกเล่นอย่างเดียว ไม่แตะกติกาคะแนนเดิม)
 // คืนค่า "ดาวโบนัส" — ตอบถูกติดกันครบทุก 5 ข้อ ได้ +2 (ผู้ปกครองปิดได้)
+function spawnFloatStar(el, text) {
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sp = document.createElement("div");
+    sp.className = "float-star";
+    sp.textContent = text || "+⭐";
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    sp.style.left = (r ? (r.left + r.width / 2) : (window.innerWidth / 2)) + "px";
+    sp.style.top = (r ? Math.max(60, r.top) : (window.innerHeight * 0.45)) + "px";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 920);
+}
+
 let COMBO_BONUS_EVERY = 5, COMBO_BONUS_STARS = 2;
-function onCorrectFx(badgeId) {
+function onCorrectFx(badgeId, anchorEl) {
     comboCount++;
     let bonus = 0;
     if(shopData.settings.comboBonus && comboCount % COMBO_BONUS_EVERY === 0) {
         bonus = COMBO_BONUS_STARS;
         sfx("levelup"); showPraise(`🔥 ${comboCount} ติด! โบนัส +${bonus} ⭐`); confetti(140);
+        spawnFloatStar(anchorEl, `+${bonus} ⭐🔥`);
     }
-    else if(comboCount >= 3) { sfx("combo"); showPraise(`🔥 ${comboCount} ติด! สุดยอด!`); confetti(50); }
-    else { sfx("correct"); showPraise(); confetti(25); }
+    else if(comboCount >= 3) { sfx("combo"); showPraise(`🔥 ${comboCount} ติด! สุดยอด!`); confetti(50); spawnFloatStar(anchorEl, "⭐🔥"); }
+    else { sfx("correct"); showPraise(); confetti(25); spawnFloatStar(anchorEl, "+⭐"); }
     updateComboBadge(badgeId);
     return bonus;
 }
@@ -1069,20 +1378,30 @@ let mascotIdx = -1;
 function mascotTalk() {
     mascotIdx = (mascotIdx + 1 + Math.floor(Math.random() * (MASCOT_LINES.length - 1))) % MASCOT_LINES.length;
     document.getElementById("mascotSpeech").textContent = MASCOT_LINES[mascotIdx];
+    const svg = document.getElementById("mascotSvg");
+    if(svg) { svg.classList.remove("jump"); void svg.offsetWidth; svg.classList.add("jump"); }
     sfx("tap");
     speak(MASCOT_LINES[mascotIdx].replace(/[^฀-๿0-9a-zA-Z\s!]/g, ""), "th-TH");
 }
 
-// สติกเกอร์ปลดล็อกตามดาวสะสม
+// สติกเกอร์ปลดล็อกตามดาวสะสม (16 ชิ้น!)
 const STICKERS = [
-    { at: 10,   ico: "🌱", name: "ต้นกล้า" },
-    { at: 50,   ico: "⭐", name: "ดาวดวงแรก" },
-    { at: 100,  ico: "🚀", name: "จรวด" },
-    { at: 250,  ico: "🦄", name: "ยูนิคอร์น" },
-    { at: 500,  ico: "🐉", name: "มังกร" },
-    { at: 1000, ico: "👑", name: "ราชา" },
-    { at: 2000, ico: "💎", name: "ไดมอนด์" },
-    { at: 5000, ico: "🌈", name: "ตำนาน" }
+    { at: 10,    ico: "🌱", name: "ต้นกล้า" },
+    { at: 30,    ico: "🐣", name: "ลูกเจี๊ยบ" },
+    { at: 50,    ico: "⭐", name: "ดาวดวงแรก" },
+    { at: 100,   ico: "🚀", name: "จรวด" },
+    { at: 180,   ico: "🦊", name: "จิ้งจอกไว" },
+    { at: 250,   ico: "🦄", name: "ยูนิคอร์น" },
+    { at: 380,   ico: "🦖", name: "ทีเร็กซ์" },
+    { at: 500,   ico: "🐉", name: "มังกร" },
+    { at: 750,   ico: "🧙", name: "พ่อมดน้อย" },
+    { at: 1000,  ico: "👑", name: "ราชา" },
+    { at: 1500,  ico: "🏆", name: "แชมป์เปี้ยน" },
+    { at: 2000,  ico: "💎", name: "ไดมอนด์" },
+    { at: 3000,  ico: "🛸", name: "นักบินอวกาศ" },
+    { at: 5000,  ico: "🌈", name: "ตำนาน" },
+    { at: 7500,  ico: "🔥", name: "ฟีนิกซ์" },
+    { at: 10000, ico: "🌌", name: "เจ้าจักรวาล" }
 ];
 function getGrandTotal() { return (parseInt(abcScoreGlobal) || 0) + (parseInt(mathScoreGlobal) || 0) + (parseInt(thaiScoreGlobal) || 0) + (parseInt(bonusScoreGlobal) || 0); }
 
@@ -1132,6 +1451,13 @@ function renderPortalExtras() {
     document.getElementById("todayDone").style.display = doneToday ? "block" : "none";
     document.querySelectorAll("#missionMap .mission-node").forEach(n => n.classList.toggle("done", doneToday));
     document.querySelectorAll("#missionMap .mission-path").forEach(n => n.classList.toggle("done", doneToday));
+    const fpRow = document.getElementById("freePlayRow");
+    if(fpRow) fpRow.style.display = shopData.settings.allowFreePlay === false ? "none" : "flex";
+    if(typeof renderWorldTheme === 'function') renderWorldTheme();
+    if(typeof renderCheckpointBanner === 'function') renderCheckpointBanner();
+    if(typeof renderPetWidget === 'function') renderPetWidget();
+    if(typeof renderDailyQuests === 'function') renderDailyQuests();
+    if(typeof renderFamilyBoard === 'function') renderFamilyBoard();
 }
 function stickerInfo(at) {
     const s = STICKERS.find(x => x.at === at), total = getGrandTotal();
@@ -1231,13 +1557,15 @@ function answerReview(btn, ok, correct) {
 
 function finishReview() {
     sfx("fanfare"); confetti(150);
+    if(typeof awardPetTreats === 'function') awardPetTreats(2);
+    if(typeof recordQuestEvent === 'function') recordQuestEvent('practice');
     const back = reviewReturnPage === 'homePage';
     document.getElementById("reviewBar").style.width = "100%";
     document.getElementById("reviewCard").innerHTML = `
         <div class="kid-modal-emoji">🧠</div>
         <h2 style="color:var(--purple); margin:0;">ทบทวนครบแล้ว!</h2>
-        <p style="font-size:1.2rem;">จำได้ <b style="color:#2b8a3e; font-size:1.6rem;">${reviewOkCount}</b> / ${reviewTotal} คำ</p>
-        <button class="btn-main" style="background:linear-gradient(180deg,#4dabf7,#228be6); box-shadow:0 6px 0 #1864ab;" onclick="showPage('${reviewReturnPage}')">${back ? "🚀 ไปเล่นเกม ABC ต่อ" : "🏠 กลับเมนูหลัก"}</button>`;
+        <p style="font-size:1.15rem;">จำได้ <b style="color:#2b8a3e; font-size:1.6rem;">${reviewOkCount}</b> / ${reviewTotal} คำ · ได้ขนม <b style="color:#e8590c;">+2 🍎</b></p>
+        <button class="btn-main candy-blue" onclick="showPage('${reviewReturnPage}')">${back ? "🚀 ไปเล่นเกม ABC ต่อ" : "🏠 กลับเมนูหลัก"}</button>`;
     renderPortalExtras();
 }
 
@@ -1246,11 +1574,18 @@ function finishReview() {
  **********************************************/
 function showPage(id) {
     if(id !== 'mathPage') {
+        clearInterval(mathTimerId);
         const mathSb = document.getElementById("mathScoreBox");
         if(mathSb) mathSb.remove();
     }
+    if(id !== 'gamePage') clearInterval(abcTimerId);
+    if(id !== 'miniPage' && typeof miniStopTimers === 'function') miniStopTimers();
+    if(!['gamePage','thaiPage','reviewPage','practicePage','miniPage'].includes(id)) {
+        try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch(e) {}
+    }
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
     updateGrandTotal();
 }
 
@@ -1366,14 +1701,16 @@ function updateAbcUI() {
 /**********************************************
  * GAME 1: MATH LOGIC
  **********************************************/
-let mathLevel=3, mathAnswer=0, mathQCount=0, mathTimeLeft=120, mathTimerId=null;
+let mathLevel=3, mathAnswer=0, mathQCount=0, mathTimeLeft=120, mathTimerId=null, mathCurrentScore=0, mathChecking=false;
+let thaiChecking=false, freePlayMode=null;
 const mathTotalQ = 7;
 
-function openMathGame() {
-    if(words.length === 0 || thaiWordsDB.length === 0) {
+function openMathGame(isFree = false) {
+    if(!isFree && (words.length === 0 || thaiWordsDB.length === 0)) {
         kidAlert("รอระบบโหลดข้อมูลแป๊บนึงนะครับ...", { emoji: "⏳", title: "แป๊บนึงน้า" }); return;
     }
-    comboCount = 0;
+    freePlayMode = isFree ? 'math' : null;
+    comboCount = 0; mathChecking = false;
     pendingMathScore = 0; pendingAbcScore = 0; pendingThaiScore = 0;
     sessionWrongStats = {}; sessionThaiWrongStats = {};
     showPage('mathPage');
@@ -1395,30 +1732,32 @@ function mathGradeInfo() { return MATH_GRADES[mathGrade] || MATH_GRADES[3]; }
 function rnd(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
 function mathHomeInit(){
+    clearInterval(mathTimerId);
     document.getElementById("mathScoreBox")?.remove();
     const lock = parseInt(KG.kid?.grade_lock) || 0;
     if(lock) mathGrade = lock;
     const g = mathGradeInfo();
+    const isFree = freePlayMode === 'math';
     document.getElementById("mathAppContent").innerHTML = `
-        <div class="kid-modal-emoji">🧮</div>
-        <h2 style="color:#1565c0">ด่านที่ 1: คิดเลขผจญภัย</h2>
-        <div style="font-size:30px; margin-bottom:15px; background:#e3f2fd; padding:10px; border-radius:15px; border:2px solid #2196f3;">
-            ${mathAvatar} <b>${mathPlayer}</b>
+        <div class="stage-banner math">
+          <div class="kid-modal-emoji" style="font-size:3.4rem; margin-bottom:2px;">🧮</div>
+          <h2 style="margin:0; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,0.18);">${isFree ? 'ฝึกคิดเลขสนุกๆ' : 'เกาะที่ 1: คิดเลขผจญภัย'}</h2>
+          <div style="font-size:0.9rem; opacity:0.92; margin-top:2px;">${esc(mathAvatar)} ${esc(mathPlayer)}${isFree ? ' · โหมดฝึกซ้อม (+🍎 ขนมสัตว์เลี้ยง)' : ''}</div>
         </div>
-        🎓 <b>เลือกระดับชั้น:</b>${lock ? ' <span style="font-size:0.8rem; color:#888;">(🔒 ผู้ปกครองล็อกไว้)</span>' : ''}
+        <div style="font-weight:700; color:var(--purple); margin-top:6px;">🎓 เลือกระดับชั้น${lock ? ' <span style="font-size:0.8rem; color:#888;">(🔒 ผู้ปกครองล็อกไว้)</span>' : ''}</div>
         <div class="grade-grid">
             ${[1,2,3,4,5,6].map(n => `<button class="grade-btn ${n === mathGrade ? 'sel' : ''}" ${lock && n !== lock ? 'disabled' : ''} onclick="pickMathGrade(${n})">ป.${n}<small>+${MATH_GRADES[n].pts} ⭐</small></button>`).join("")}
         </div>
-        <div style="font-size:0.9rem; color:#6b5b8a; margin-bottom:15px; background:#faf7ff; border-radius:14px; padding:8px;">
-            📚 ${g.hint}<br>ตอบถูกได้ <b>${g.pts}</b> ดาว · ข้อละ ${g.time} วิ · ตอบผิดไม่หักดาว
+        <div class="info-pill-box">
+            📚 ${esc(g.hint)}<br>ตอบถูกได้ <b>${g.pts}</b> ดาว · ข้อละ ${g.time} วิ · ตอบผิดไม่หักดาว 💖
         </div>
-        <button style="width:90%; background:#4caf50;" onclick="mathStart()">▶ ลุยด่านแรก!</button><br>
-        <button class="back" style="width:100%; margin-top:15px; border: 2px solid #e65100;" onclick="showPage('portalPage')">⬅ กลับหน้าเมนูหลัก</button>
+        <button class="btn-main candy-green" onclick="mathStart()">🚀 ลุยเลย!</button>
+        <button class="btn-back" style="width:100%; margin-top:10px;" onclick="freePlayMode=null; showPage('portalPage')">🏠 กลับหน้าเมนูหลัก</button>
     `;
 }
 function pickMathGrade(n) { mathGrade = n; localStorage.setItem("mathGrade", n); sfx("tap"); mathHomeInit(); }
 
-function mathStart(){ mathCurrentScore=0; mathQCount=0; mathCorrectCount=0; pendingMathScore=0; comboCount=0; mathNextQ(); }
+function mathStart(){ mathCurrentScore=0; mathQCount=0; mathCorrectCount=0; mathChecking=false; pendingMathScore=0; comboCount=0; mathNextQ(); }
 
 // สร้างโจทย์ตามระดับชั้น (คำตอบเป็นจำนวนเต็มไม่ติดลบเสมอ เพราะแป้นกดไม่มีจุด/ลบ)
 function makeMathProblem(grade) {
@@ -1464,7 +1803,7 @@ function gcd(x, y) { return y ? gcd(y, x % y) : x; }
 
 function mathNextQ(){
     if(mathQCount >= mathTotalQ){ mathSummary(); return; }
-    mathQCount++; clearInterval(mathTimerId); mathUpdateScoreUI();
+    mathQCount++; mathChecking = false; clearInterval(mathTimerId); mathUpdateScoreUI();
     
     const prob = makeMathProblem(mathGrade);
     mathAnswer = prob.ans;
@@ -1473,89 +1812,127 @@ function mathNextQ(){
     mathTimeLeft = mathGradeInfo().time;
     const mathMax = mathTimeLeft;
     document.getElementById("mathAppContent").innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#6b5b8a;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#6b5b8a; gap:8px;">
+            <button class="mini-exit-btn" onclick="confirmExitGame('mathPage')">⬅ ออก</button>
             <span>ข้อที่ ${mathQCount} / ${mathTotalQ}</span>
-            <span>⏳ <span id="t-val">${mathTimeLeft}</span> วิ</span>
+            <span class="timer-chip">⏳ <span id="t-val">${mathTimeLeft}</span> วิ</span>
         </div>
         <div class="bar-track" style="margin:8px 0 6px;"><div class="bar-fill" id="mathTimeBar"></div></div>
-        <div style="font-size:1.4rem; letter-spacing:2px;">${"🟣".repeat(mathQCount - 1)}${"⚪".repeat(mathTotalQ - mathQCount + 1)}</div>
+        <div class="step-dots">${"⭐".repeat(mathQCount - 1)}${"⚪".repeat(mathTotalQ - mathQCount + 1)}</div>
         <div class="combo-badge" id="mathComboBadge">🔥 x2</div>
-        <div class="math-q" style="${expressionStr.length > 14 ? 'font-size:34px;' : ''}">${expressionStr}</div>
+        <div class="math-q" style="${expressionStr.length > 14 ? 'font-size:34px;' : ''}">${esc(expressionStr)}</div>
         <input id="ans" type="number" readonly placeholder="?"><br>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; max-width: 300px; margin: auto;">
-            ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="num c${(n % 5) + 1}" onclick="mathPress(${n})">${n}</button>`).join("")}
-            <button class="num" style="background:#ffe8cc; color:#e8590c" onclick="mathBackspace()">⌫</button>
-            <button class="num" style="background:#ff6b6b; color:#fff" onclick="document.getElementById('ans').value=''">C</button>
+        <div class="math-pad">
+            ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="num c${(n % 5) + 1}" onclick="mathPress(${n})">${n}</button>`).join("")}
+            <button class="num" style="background:#ffe8cc; color:#e8590c" onclick="mathBackspace()" aria-label="ลบ">⌫</button>
+            <button class="num c1" onclick="mathPress(0)">0</button>
+            <button class="num" style="background:#ff8787; color:#fff" onclick="document.getElementById('ans').value=''; sfx('tap');" aria-label="ล้าง">C</button>
         </div>
-        <button style="width:90%; background:linear-gradient(180deg,#51cf66,#37b24d); color:#fff; height:64px; font-size:26px; box-shadow:0 6px 0 #2b8a3e; font-family:var(--heading); font-weight:700;" onclick="mathCheck()">✅ ส่งคำตอบ</button>
+        <button id="mathSubmitBtn" class="btn-main candy-green" style="margin-top:10px; padding:14px; font-size:1.5rem;" onclick="mathCheck()">✅ ส่งคำตอบ</button>
     `;
     updateComboBadge("mathComboBadge");
     mathTimerId = setInterval(() => {
-        mathTimeLeft--; document.getElementById('t-val').innerText=mathTimeLeft;
+        mathTimeLeft--;
+        const tv = document.getElementById('t-val');
+        if(tv) tv.innerText = mathTimeLeft;
         const bar = document.getElementById('mathTimeBar');
         if(bar) { const pct = (mathTimeLeft / mathMax) * 100; bar.style.width = pct + "%"; bar.className = "bar-fill" + (pct <= 20 ? " danger" : pct <= 50 ? " warn" : ""); }
-        if(mathTimeLeft<=0) mathCheck();
+        if(mathTimeLeft <= 0) mathCheck(true);
     }, 1000);
 }
 
-function mathPress(n){ sfx("tap"); document.getElementById('ans').value += n; }
-function mathBackspace(){ sfx("tap"); const a = document.getElementById('ans'); a.value = a.value.slice(0, -1); }
+function mathPress(n){ if(mathChecking) return; sfx("tap"); const a = document.getElementById('ans'); if(a && a.value.length < 8) a.value += n; }
+function mathBackspace(){ if(mathChecking) return; sfx("tap"); const a = document.getElementById('ans'); if(a) a.value = a.value.slice(0, -1); }
 
 function mathUpdateScoreUI(){
     let sb = document.getElementById("mathScoreBox") || (document.body.insertAdjacentHTML("beforeend", `<div id="mathScoreBox" class="mathScoreBox"></div>`), document.getElementById("mathScoreBox"));
     sb.innerText = "⭐ " + mathCurrentScore;
 }
 
-function mathCheck(){
+function mathCheck(isTimeout = false){
+    if(mathChecking) return;
+    const ansEl = document.getElementById("ans");
+    const rawVal = ansEl ? ansEl.value.trim() : "";
+    if(!isTimeout && rawVal === "") {
+        if(ansEl) { ansEl.classList.remove("wrong-anim"); void ansEl.offsetWidth; ansEl.classList.add("wrong-anim"); }
+        sfx("tap"); return;
+    }
+    mathChecking = true;
     clearInterval(mathTimerId);
-    let userAns = parseInt(document.getElementById("ans").value);
+    const subBtn = document.getElementById("mathSubmitBtn");
+    if(subBtn) subBtn.disabled = true;
+    let userAns = parseInt(rawVal, 10);
 
-    if(userAns === mathAnswer){
-        mathCurrentScore += mathGradeInfo().pts + onCorrectFx("mathComboBadge");
+    if(!isTimeout && userAns === mathAnswer){
+        const gained = mathGradeInfo().pts + onCorrectFx("mathComboBadge", subBtn);
+        mathCurrentScore += gained;
         mathCorrectCount++;
         mathUpdateScoreUI();
-        const ansBox = document.getElementById("ans");
-        if(ansBox) { ansBox.style.background = "#d3f9d8"; ansBox.style.borderColor = "#37b24d"; }
+        if(typeof recordQuestEvent === 'function') recordQuestEvent('correct', comboCount);
+        if(ansEl) { ansEl.style.background = "#d3f9d8"; ansEl.style.borderColor = "#37b24d"; }
         setTimeout(mathNextQ, 650);
     } else {
         onWrongFx("mathComboBadge");
         document.getElementById("mathAppContent").innerHTML = `
-            <div class="kid-modal-emoji">🤔</div>
-            <h2 style="color:red">ยังไม่ถูกจ้า</h2>
-            <h1 style="font-size:30px">คำตอบที่ถูกคือ <span style="color:green; font-size:50px">${mathAnswer}</span></h1>
-            <p style="color:#2196f3; font-size:20px; font-weight:bold;">ไม่เป็นไรนะ ไม่มีการหักดาว สู้ๆ! ✌️</p>
-            <button style="width:90%; background:#2196f3;" onclick="mathNextQ()">ข้อต่อไป ▶</button>
+            <div class="kid-modal-emoji">🦉</div>
+            <h2 style="color:var(--purple); margin:0;">${isTimeout ? 'หมดเวลาพอดีเลย!' : 'เกือบถูกแล้วน้า!'}</h2>
+            <div class="info-pill-box" style="margin:14px 0; font-size:1.3rem;">
+              คำตอบที่ถูกคือ <b style="color:#2b8a3e; font-size:2.4rem; display:block;">${mathAnswer}</b>
+            </div>
+            <p style="color:#6b5b8a; font-size:1.05rem; font-weight:600;">ไม่เป็นไรเลย ไม่มีการหักดาว ลุยข้อต่อไปกัน! 💖</p>
+            <button class="btn-main candy-blue" onclick="mathNextQ()">ข้อต่อไป ▶</button>
         `;
     }
 }
 
 function mathSummary(){
+    clearInterval(mathTimerId);
     document.getElementById("mathScoreBox")?.remove();
-    pendingMathScore = mathCurrentScore; 
+    pendingMathScore = mathCurrentScore;
+
+    if (freePlayMode === 'math') {
+        sfx("fanfare"); confetti(130);
+        const treats = Math.max(1, Math.min(4, Math.ceil(mathCorrectCount / 2)));
+        if(typeof awardPetTreats === 'function') awardPetTreats(treats);
+        if(typeof recordQuestEvent === 'function') recordQuestEvent('practice');
+        document.getElementById("mathAppContent").innerHTML = `
+            <div style="padding:10px;">
+                <div class="kid-modal-emoji">🎉</div>
+                <h2 style="color:var(--purple); margin:0;">ฝึกคิดเลขเสร็จแล้ว!</h2>
+                <p style="font-size:1.1rem;">ตอบถูก <b>${mathCorrectCount} / ${mathTotalQ}</b> ข้อ · ได้ขนมสัตว์เลี้ยง <b style="color:#e8590c; font-size:1.4rem;">+${treats} 🍎</b></p>
+                <div class="info-pill-box">💡 โหมดฝึกซ้อมช่วยเลี้ยงสัตว์เลี้ยงให้โตไว! อยากเก็บ ⭐ แลกรางวัล กด "🚀 เริ่มผจญภัย 3 ด่าน" จากหน้าแรกนะ</div>
+                <button class="btn-main candy-green" onclick="mathHomeInit()">🔄 ฝึกอีกรอบ</button>
+                <button class="btn-back" style="width:100%; margin-top:10px;" onclick="freePlayMode=null; showPage('portalPage')">🏠 กลับเมนูหลัก</button>
+            </div>
+        `;
+        return;
+    }
 
     if (mathCorrectCount < 2) {
         document.getElementById("mathAppContent").innerHTML = `
-            <div style="padding:20px;">
-                <h2 style="color:#f44336">⚠️ ยังไปต่อไม่ได้!</h2>
-                <p>คะแนนรอบนี้: <b style="color:#f44336; font-size:1.5rem;">${mathCurrentScore}</b> แต้ม</p>
-                <div style="background:#ffebee; padding:15px; border-radius:10px; margin:15px 0; color:#c62828; font-weight:bold; font-size:1.1rem; border:2px dashed #ef5350;">
-                    หนูต้องตั้งใจทำนะครับ!<br>ต้องตอบให้ถูกอย่างน้อย 2 ข้อ ถึงจะผ่านด่านได้น้า
+            <div style="padding:10px;">
+                <div class="kid-modal-emoji">🦉</div>
+                <h2 style="color:#e8590c; margin:0;">ลองอุ่นเครื่องอีกนิดนะ!</h2>
+                <p>รอบนี้ตอบถูก <b>${mathCorrectCount}</b> ข้อ (คะแนน ${mathCurrentScore})</p>
+                <div class="info-pill-box" style="background:#fff4e6; border-color:#ffd8a8; color:#c05621;">
+                    ตอบให้ถูกอย่างน้อย <b>2 ข้อ</b> ก็จะปลดล็อกเรือข้ามไปเกาะที่ 2 แล้ว สู้ๆ นะคนเก่ง! 💪
                 </div>
-                <button style="width:100%; background:#2196f3; color:white; padding:15px; font-size:1.5rem; border-radius:20px; box-shadow:0 5px 0 #1565c0; margin-top:10px;" onclick="mathHomeInit()">🔄 เริ่มเล่นคณิตศาสตร์ใหม่</button>
+                <button class="btn-main candy-blue" onclick="mathHomeInit()">🔄 ลองใหม่อีกรอบ!</button>
+                <button class="btn-back" style="width:100%; margin-top:10px;" onclick="showPage('portalPage')">🏠 กลับเมนูหลัก</button>
             </div>
         `;
     } else {
         sfx("fanfare"); confetti(120);
+        if(typeof saveAdventureCheckpoint === 'function') saveAdventureCheckpoint('abc', pendingMathScore, 0);
         document.getElementById("mathAppContent").innerHTML = `
-            <div style="padding:20px;">
+            <div style="padding:10px;">
                 <div class="kid-modal-emoji">🏅</div>
-                <h2 style="color:#4caf50">🎊 จบด่าน 1 คณิตศาสตร์แล้ว!</h2>
-                <p>รอบนี้ทำเพิ่มไปได้: <b style="color:#e65100; font-size:1.5rem;">+${mathCurrentScore}</b> แต้ม</p>
-                <div style="background:#fff3e0; padding:10px; border-radius:10px; margin:15px 0; color:#d32f2f; font-weight:bold; font-size:0.9rem; border:1px solid #ffb74d;">
-                    ⚠️ ยังไม่บันทึกคะแนน! ต้องเล่นให้ครบ 3 ด่านก่อน
+                <h2 style="color:#2b8a3e; margin:0;">🎊 ผ่านเกาะที่ 1 คณิตศาสตร์แล้ว!</h2>
+                <p style="font-size:1.15rem;">สะสมได้ <b style="color:#e65100; font-size:1.8rem;">+${mathCurrentScore} ⭐</b></p>
+                <div class="info-pill-box" style="background:#e6fcf5; border-color:#96f2d7; color:#099268;">
+                    💾 เซฟความคืบหน้าไว้ให้แล้ว! ไปลุยเกาะที่ 2 อังกฤษกันต่อเลย ⛵
                 </div>
-                <p style="color:#e91e63; font-weight:bold; font-size:1.2rem; margin-top:15px;">เตรียมตัวไปลุยด่านอังกฤษกันต่อเลย!</p>
-                <button style="width:100%; background:#ff9800; color:white; padding:15px; font-size:1.5rem; border-radius:20px; box-shadow:0 5px 0 #e65100; margin-top:10px;" onclick="showPage('homePage')">➡️ ไปด่าน 2: ABC ต่อ</button>
+                <button class="btn-main candy-orange" onclick="showPage('homePage')">⛵ ไปเกาะที่ 2: อังกฤษต่อ!</button>
             </div>
         `;
     }
@@ -1592,22 +1969,7 @@ function startGame() {
 
   showPage('gamePage'); 
   updateTimerDisplay();
-  
-  clearInterval(abcTimerId);
-  abcTimerId = setInterval(() => { 
-      abcTimeLeft--; 
-      updateTimerDisplay(); 
-      if(abcTimeLeft <= 0) {
-          if(engGamePhase === 'vocab') {
-              switchtoSentencePhase();
-          } else if(engGamePhase === 'sentence') {
-              switchtoQAPhase();
-          } else {
-              finishGameABC();
-          }
-      }
-  }, 1000);
-  
+  startAbcTimer();
   nextQuestion();
 }
 
@@ -1712,7 +2074,12 @@ function nextQuestion() {
       currentWord = sessionEngPool.pop();
       displayBox.style.fontSize = "3.5rem";
       
-      abcCurrentMode = Math.random() > 0.5 ? 'translation' : 'missing_letter';
+      let wordStr = currentWord.Vocabulary;
+      let letterIdxs = [];
+      for(let i = 0; i < wordStr.length; i++) {
+          if(/[A-Za-z]/.test(wordStr[i])) letterIdxs.push(i);
+      }
+      abcCurrentMode = (Math.random() > 0.5 && letterIdxs.length > 0) ? 'missing_letter' : 'translation';
 
       if (abcCurrentMode === 'translation') {
           displayBox.textContent = currentWord.Vocabulary; 
@@ -1732,23 +2099,23 @@ function nextQuestion() {
               box.appendChild(btn);
           });
       } else {
-          let wordStr = currentWord.Vocabulary;
-          let hiddenIdx = Math.floor(Math.random() * wordStr.length);
+          let hiddenIdx = letterIdxs[Math.floor(Math.random() * letterIdxs.length)];
           abcMissingLetter = wordStr[hiddenIdx];
           
-          let displayWord = wordStr.substring(0, hiddenIdx) + "_" + wordStr.substring(hiddenIdx + 1);
+          let tilesHtml = [...wordStr].map((ch, idx) =>
+              idx === hiddenIdx ? `<span class="miss-blank">?</span>` : (ch === ' ' ? `<span class="miss-space"></span>` : `<span class="miss-ch">${esc(ch)}</span>`)
+          ).join("");
           
-          displayBox.innerHTML = `${displayWord} <div style="font-size: 1.8rem; color: var(--secondary); margin-top: 15px; font-weight: 600; text-shadow: none;">แปลว่า: ${currentWord["คำแปล"]}</div>`;
+          displayBox.innerHTML = `<div class="miss-word">${tilesHtml}</div><div style="font-size: 1.55rem; color: var(--secondary); margin-top: 12px; font-weight: 700; text-shadow: none;">แปลว่า: ${esc(currentWord["คำแปล"])}</div>`;
           speak(currentWord.Vocabulary); 
           
-          let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+          let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+          let isLower = abcMissingLetter === abcMissingLetter.toLowerCase();
           let choices = [abcMissingLetter];
           let loopLimit = 0;
           while(choices.length < 4 && loopLimit < 100) {
               let rChar = alphabet[Math.floor(Math.random() * alphabet.length)];
-              if(abcMissingLetter === abcMissingLetter.toLowerCase()) rChar = rChar.toLowerCase();
-              else rChar = rChar.toUpperCase();
-
+              rChar = isLower ? rChar.toLowerCase() : rChar.toUpperCase();
               if(!choices.includes(rChar)) choices.push(rChar);
               loopLimit++;
           }
@@ -1778,7 +2145,7 @@ function nextQuestion() {
       currentWord = { Vocabulary: fullEnglishSentence, "คำแปล": currentSentObj.meaning }; 
       
       displayBox.style.fontSize = "1.8rem";
-      displayBox.innerHTML = `<div style="color:#e91e63; font-size:1.1rem; margin-bottom:5px; font-weight:bold;">🎧 ฟังประโยคภาษาอังกฤษแล้วเลือกความหมาย</div>${fullEnglishSentence}`;
+      displayBox.innerHTML = `<div style="color:#e91e63; font-size:1.05rem; margin-bottom:5px; font-weight:bold;">🎧 ฟังประโยคภาษาอังกฤษแล้วเลือกความหมาย</div>${esc(fullEnglishSentence)}`;
       
       speak(fullEnglishSentence, 'en-US');
 
@@ -1825,11 +2192,11 @@ function nextQuestion() {
       
       displayBox.style.fontSize = "1.6rem";
       
-      let qPron = currentQAObj.Question_Pronunciation ? `<div style="font-size: 1.2rem; color: #8e44ad; font-weight: bold; margin-top:6px;">🗣️ คำอ่าน: ${currentQAObj.Question_Pronunciation}</div>` : '';
+      let qPron = currentQAObj.Question_Pronunciation ? `<div style="font-size: 1.15rem; color: #8e44ad; font-weight: bold; margin-top:6px;">🗣️ คำอ่าน: ${esc(currentQAObj.Question_Pronunciation)}</div>` : '';
       
       displayBox.innerHTML = `
           <div style="color:#2196f3; font-size:1rem; margin-bottom:5px; font-weight:bold;">❓ ฟังคำถามแล้วเลือกคำตอบที่ถูกต้อง</div>
-          <div style="color:#2c3e50; font-size:1.8rem; font-weight:800; line-height:1.2;">${currentQAObj.Question}</div>
+          <div style="color:#2c3e50; font-size:1.7rem; font-weight:800; line-height:1.25;">${esc(currentQAObj.Question)}</div>
           ${qPron}
       `;
       
@@ -1856,10 +2223,11 @@ function nextQuestion() {
           
           let aEng = choiceItem.Answer;
           let aPron = choiceItem.Answer_Pronunciation || "";
+          card.dataset.ans = aEng.trim();
           
           card.innerHTML = `
-              <div style="font-weight: bold; font-size: 1.1rem; color: #2c3e50; padding-right: 25px;">${aEng}</div>
-              ${aPron ? `<div style="font-size: 0.9rem; color: #8e44ad; font-weight: bold; margin-top: 2px;">คำอ่าน: ${aPron}</div>` : ''}
+              <div style="font-weight: bold; font-size: 1.1rem; color: #2c3e50; padding-right: 25px;">${esc(aEng)}</div>
+              ${aPron ? `<div style="font-size: 0.9rem; color: #8e44ad; font-weight: bold; margin-top: 2px;">คำอ่าน: ${esc(aPron)}</div>` : ''}
               <button class="qa-choice-sound-btn" title="ฟังเสียงอ่านคำตอบ">🔊</button>
           `;
           
@@ -1884,11 +2252,12 @@ function checkAnswer(isCorrect, btn, correctDisplay) {
   
   if(isCorrect) {
     abcCurrentScore += isSoundEnabled ? 1 : 2; sessionCorrect++; wordStats[currentWord.Vocabulary].correct++;
-    btn.classList.add("correct-anim"); abcCurrentScore += onCorrectFx("comboBadge");
+    btn.classList.add("correct-anim"); abcCurrentScore += onCorrectFx("comboBadge", btn);
+    if(typeof recordQuestEvent === 'function') recordQuestEvent('correct', comboCount);
     setTimeout(nextQuestion, 800);
   } else {
     onWrongFx("comboBadge");
-    btn.classList.add("wrong-anim"); abcCurrentScore -= 1; sessionWrong++; wordStats[currentWord.Vocabulary].wrong++;
+    btn.classList.add("wrong-anim"); abcCurrentScore = Math.max(0, abcCurrentScore - 1); sessionWrong++; wordStats[currentWord.Vocabulary].wrong++;
     if(!sessionWrongStats[currentWord.Vocabulary]) sessionWrongStats[currentWord.Vocabulary] = 0; sessionWrongStats[currentWord.Vocabulary]++;
     
     allBtns.forEach(b => { if(b.textContent === correctDisplay) b.classList.add("correct-anim"); });
@@ -1896,7 +2265,7 @@ function checkAnswer(isCorrect, btn, correctDisplay) {
     clearInterval(abcTimerId);
 
     setTimeout(() => {
-        document.getElementById("abcCorrectAnswerDisplay").innerHTML = `${currentWord.Vocabulary} <br><span style="font-size: 1.5rem; color: #e65100;">(คำตอบคือ: ${correctDisplay})</span>`;
+        document.getElementById("abcCorrectAnswerDisplay").innerHTML = `${esc(currentWord.Vocabulary)} <br><span style="font-size: 1.5rem; color: #e65100;">(คำตอบคือ: ${esc(correctDisplay)})</span>`;
         document.getElementById("abcCorrectMeaningDisplay").textContent = `แปลว่า: ${currentWord["คำแปล"]}`;
         document.getElementById("abcModalSoundBtn").onclick = () => speak(currentWord.Vocabulary);
         document.getElementById("abcCorrectionModal").classList.add("active");
@@ -1911,11 +2280,12 @@ function checkSentenceAnswer(isCorrect, btn, correctAns, sentData, fullEnglishSe
     
     if(isCorrect) {
         abcCurrentScore += isSoundEnabled ? 1 : 2; sessionCorrect++;
-        btn.classList.add("correct-anim"); abcCurrentScore += onCorrectFx("comboBadge");
+        btn.classList.add("correct-anim"); abcCurrentScore += onCorrectFx("comboBadge", btn);
+        if(typeof recordQuestEvent === 'function') recordQuestEvent('correct', comboCount);
         setTimeout(nextQuestion, 800);
     } else {
         onWrongFx("comboBadge");
-        btn.classList.add("wrong-anim"); abcCurrentScore -= 1; sessionWrong++;
+        btn.classList.add("wrong-anim"); abcCurrentScore = Math.max(0, abcCurrentScore - 1); sessionWrong++;
         let labelKey = `[แปลประโยค] ${fullEnglishSentence}`;
         if(!sessionWrongStats[labelKey]) sessionWrongStats[labelKey] = 0; sessionWrongStats[labelKey]++;
         
@@ -1924,8 +2294,8 @@ function checkSentenceAnswer(isCorrect, btn, correctAns, sentData, fullEnglishSe
         clearInterval(abcTimerId);
 
         setTimeout(() => {
-            document.getElementById("abcCorrectAnswerDisplay").innerHTML = `<span style="font-size:1.1rem; color:#666;">ประโยค:</span><br><div style="font-size:1.5rem; margin-top:5px; line-height:1.3; color:#1565c0;">${fullEnglishSentence}</div>`;
-            document.getElementById("abcCorrectMeaningDisplay").innerHTML = `ความหมายที่ถูกต้อง:<br><b style="color: #4caf50;">${correctAns}</b>`;
+            document.getElementById("abcCorrectAnswerDisplay").innerHTML = `<span style="font-size:1.1rem; color:#666;">ประโยค:</span><br><div style="font-size:1.5rem; margin-top:5px; line-height:1.3; color:#1565c0;">${esc(fullEnglishSentence)}</div>`;
+            document.getElementById("abcCorrectMeaningDisplay").innerHTML = `ความหมายที่ถูกต้อง:<br><b style="color: #4caf50;">${esc(correctAns)}</b>`;
             
             document.getElementById("abcModalSoundBtn").onclick = () => {
                 speak(fullEnglishSentence, 'en-US');
@@ -1947,7 +2317,8 @@ function checkQACorrectness(isCorrect, cardElement, correctAnsText, qaData) {
         cardElement.style.background = "var(--correct)";
         cardElement.style.color = "white";
         cardElement.querySelectorAll('div').forEach(d => d.style.color = "white");
-        abcCurrentScore += onCorrectFx("comboBadge");
+        abcCurrentScore += onCorrectFx("comboBadge", cardElement);
+        if(typeof recordQuestEvent === 'function') recordQuestEvent('correct', comboCount);
         setTimeout(nextQuestion, 800);
     } else {
         onWrongFx("comboBadge");
@@ -1955,12 +2326,12 @@ function checkQACorrectness(isCorrect, cardElement, correctAnsText, qaData) {
         cardElement.style.color = "white";
         cardElement.querySelectorAll('div').forEach(d => d.style.color = "white");
         
-        abcCurrentScore -= 1; sessionWrong++;
+        abcCurrentScore = Math.max(0, abcCurrentScore - 1); sessionWrong++;
         let labelKey = `[ถาม-ตอบ] ${qaData.Question}`;
         if(!sessionWrongStats[labelKey]) sessionWrongStats[labelKey] = 0; sessionWrongStats[labelKey]++;
         
         allCards.forEach(c => {
-            if(c.innerText.includes(correctAnsText)) {
+            if(c.dataset.ans === correctAnsText) {
                 c.style.background = "var(--correct)";
                 c.style.color = "white";
                 c.querySelectorAll('div').forEach(d => d.style.color = "white");
@@ -1971,12 +2342,12 @@ function checkQACorrectness(isCorrect, cardElement, correctAnsText, qaData) {
 
         setTimeout(() => {
             document.getElementById("abcCorrectAnswerDisplay").innerHTML = `
-                <div style="font-size:1rem; color:#d32f2f; margin-bottom:5px;">❓ คำถาม: ${qaData.Question}</div>
-                <div style="font-size:1.4rem; color:#2e7d32; font-weight:800;">✅ ${qaData.Answer}</div>
-                ${qaData.Answer_Pronunciation ? `<div style="font-size:1.1rem; color:#555; font-weight:normal;">🗣️ คำอ่าน: ${qaData.Answer_Pronunciation}</div>` : ''}
+                <div style="font-size:1rem; color:#d32f2f; margin-bottom:5px;">❓ คำถาม: ${esc(qaData.Question)}</div>
+                <div style="font-size:1.4rem; color:#2e7d32; font-weight:800;">✅ ${esc(qaData.Answer)}</div>
+                ${qaData.Answer_Pronunciation ? `<div style="font-size:1.1rem; color:#555; font-weight:normal;">🗣️ คำอ่าน: ${esc(qaData.Answer_Pronunciation)}</div>` : ''}
             `;
             document.getElementById("abcCorrectMeaningDisplay").innerHTML = `
-                ${qaData.Answer_Translation ? `<div style="color:#2196f3; font-size:1.2rem;">แปลว่า: ${qaData.Answer_Translation}</div>` : ''}
+                ${qaData.Answer_Translation ? `<div style="color:#2196f3; font-size:1.2rem;">แปลว่า: ${esc(qaData.Answer_Translation)}</div>` : ''}
             `;
             
             document.getElementById("abcModalSoundBtn").onclick = () => {
@@ -1992,16 +2363,13 @@ function checkQACorrectness(isCorrect, cardElement, correctAnsText, qaData) {
 
 function closeAbcCorrection() {
     document.getElementById("abcCorrectionModal").classList.remove("active");
-    // รีสตาร์ตระบบลูปนับเวลาถอยหลังให้สัมพันธ์กับสถานะเฟสปัจจุบันขณะนั้น
-    abcTimerId = setInterval(() => { 
-        abcTimeLeft--; 
-        updateTimerDisplay(); 
-        if(abcTimeLeft <= 0) {
-            if(engGamePhase === 'vocab') switchtoSentencePhase();
-            else if(engGamePhase === 'sentence') switchtoQAPhase();
-            else finishGameABC();
-        }
-    }, 1000);
+    if(abcTimeLeft <= 0) {
+        if(engGamePhase === 'vocab') switchtoSentencePhase();
+        else if(engGamePhase === 'sentence') switchtoQAPhase();
+        else finishGameABC();
+        return;
+    }
+    startAbcTimer();
     nextQuestion();
 }
 
@@ -2018,9 +2386,20 @@ function repeatSound() {
 
 function finishGameABC() {
     clearInterval(abcTimerId);
-    globalRounds++;
     pendingAbcScore = Math.max(0, abcCurrentScore);
-
+    if (freePlayMode === 'abc') {
+        sfx("fanfare"); confetti(140);
+        const treats = Math.max(2, Math.min(5, Math.ceil(sessionCorrect / 4)));
+        if(typeof awardPetTreats === 'function') awardPetTreats(treats);
+        if(typeof recordQuestEvent === 'function') recordQuestEvent('practice');
+        kidAlert(`ฝึกภาษาอังกฤษเสร็จแล้ว!<br>ตอบถูก <b>${sessionCorrect}</b> ข้อ · ได้ขนมสัตว์เลี้ยง <b style="color:#e8590c;">+${treats} 🍎</b>`, {
+            emoji: "🐰", title: "เก่งมากเลย!", button: "🏠 กลับเมนูหลัก",
+            onClose: () => { freePlayMode = null; showPage('portalPage'); }
+        });
+        return;
+    }
+    globalRounds++;
+    if(typeof saveAdventureCheckpoint === 'function') saveAdventureCheckpoint('thai', pendingMathScore, pendingAbcScore);
     document.getElementById("bridgeAbcScore").textContent = pendingAbcScore;
     showPage('bridgePage');
     sfx("fanfare"); confetti(120);
@@ -2063,8 +2442,22 @@ function prepThaiGame() {
 }
 
 function thaiNextQuestion() {
+    thaiChecking = false;
+    const subBtn = document.getElementById("thaiSubmitBtn");
+    if(subBtn) subBtn.disabled = false;
     if(thaiQIndex >= currentThaiWordsList.length) {
         document.getElementById("thaiProgressBar").style.width = "100%";
+        if(freePlayMode === 'thai') {
+            sfx("fanfare"); confetti(140);
+            const treats = Math.max(2, Math.min(5, Math.ceil(thaiCurrentScore / 10)));
+            if(typeof awardPetTreats === 'function') awardPetTreats(treats);
+            if(typeof recordQuestEvent === 'function') recordQuestEvent('practice');
+            kidAlert(`ฝึกเขียนภาษาไทยครบแล้ว!<br>ทำได้ <b>${thaiCurrentScore}</b> คะแนน · ได้ขนมสัตว์เลี้ยง <b style="color:#e8590c;">+${treats} 🍎</b>`, {
+                emoji: "🇹🇭", title: "เก่งสุดยอด!", button: "🏠 กลับเมนูหลัก",
+                onClose: () => { freePlayMode = null; showPage('portalPage'); }
+            });
+            return;
+        }
         saveAllDataToCloud();
         return; 
     }
@@ -2102,21 +2495,33 @@ function thaiNextQuestion() {
 
 function generateThaiKeyboard(graphemes) {
     let keys = [...graphemes];
-    const decoys = ["ก", "จ", "ด", "ต", "บ", "ป", "อ", "ม", "น", "ร", "ล", "ว", "ย", "ง", "า", "ิ", "ี", "ุ", "ู", "เ", "โ"];
+    const decoys = ["ก", "ข", "ค", "ง", "จ", "ช", "ด", "ต", "ท", "น", "บ", "ป", "ผ", "พ", "ม", "ย", "ร", "ล", "ว", "ส", "ห", "อ"];
     let numDecoys = Math.floor(Math.random() * 2) + 2;
     for(let i=0; i<numDecoys; i++) {
         keys.push(decoys[Math.floor(Math.random() * decoys.length)]);
     }
-    
     shuffleArray(keys);
 
-    let kbHtml = keys.map(k => `<button class="thai-key" onclick="pressThaiKey('${k}')">${k}</button>`).join('');
-    kbHtml += `<button class="thai-key delete" onclick="deleteThaiKey()">⌫ ลบ</button>`;
-    
-    document.getElementById('thaiKeyboard').innerHTML = kbHtml;
+    const kb = document.getElementById('thaiKeyboard');
+    kb.innerHTML = "";
+    keys.forEach(k => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thai-key";
+        btn.textContent = k;
+        btn.onclick = () => pressThaiKey(k);
+        kb.appendChild(btn);
+    });
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "thai-key delete";
+    delBtn.textContent = "⌫ ลบ";
+    delBtn.onclick = deleteThaiKey;
+    kb.appendChild(delBtn);
 }
 
 function pressThaiKey(char) {
+    if(thaiChecking) return;
     for(let i=0; i<currentThaiGraphemes.length; i++) {
         let box = document.getElementById("tbox_" + i);
         if(box.value === "") {
@@ -2129,6 +2534,7 @@ function pressThaiKey(char) {
 }
 
 function deleteThaiKey() {
+    if(thaiChecking) return;
     for(let i=currentThaiGraphemes.length-1; i>=0; i--) {
         let box = document.getElementById("tbox_" + i);
         if(box.value !== "") {
@@ -2143,33 +2549,51 @@ function deleteThaiKey() {
 function closeThaiCorrection() {
     document.getElementById("thaiCorrectionModal").classList.remove("active");
     document.getElementById("thaiInputBox").style.backgroundColor = "transparent";
+    thaiChecking = false;
     thaiQIndex++;
     thaiNextQuestion();
 }
 
 function checkThaiAnswer() {
-    let userAnswer = "";
+    if(thaiChecking) return;
+    let userAnswer = "", emptyBoxes = [];
     for(let i=0; i < currentThaiGraphemes.length; i++) {
-        let val = document.getElementById("tbox_" + i).value;
+        let box = document.getElementById("tbox_" + i);
+        let val = box ? box.value : "";
+        if(!val) emptyBoxes.push(box);
         userAnswer += val;
     }
+    if(emptyBoxes.length > 0) {
+        emptyBoxes.forEach(b => { if(b) { b.classList.remove("wrong-anim"); void b.offsetWidth; b.classList.add("wrong-anim"); } });
+        sfx("tap"); showPraise("เติมให้ครบทุกช่องน้า ✏️");
+        return;
+    }
+    thaiChecking = true;
+    const subBtn = document.getElementById("thaiSubmitBtn");
+    if(subBtn) subBtn.disabled = true;
     
     if(!thaiWordStats[currentThaiWord]) thaiWordStats[currentThaiWord] = { wrong: 0 };
 
     if(userAnswer === currentThaiWord) {
-        thaiCurrentScore += (parseInt(shopData.settings.thaiPts) || 3) + onCorrectFx("thaiComboBadge");
+        thaiCurrentScore += (parseInt(shopData.settings.thaiPts) || 3) + onCorrectFx("thaiComboBadge", subBtn);
+        if(typeof recordQuestEvent === 'function') recordQuestEvent('correct', comboCount);
         document.getElementById("thaiLiveScore").textContent = thaiCurrentScore;
 
         document.getElementById("thaiInputBox").style.backgroundColor = "#c8e6c9";
-        setTimeout(() => { document.getElementById("thaiInputBox").style.backgroundColor = "transparent"; thaiQIndex++; thaiNextQuestion(); }, 700);
+        setTimeout(() => {
+            document.getElementById("thaiInputBox").style.backgroundColor = "transparent";
+            thaiChecking = false;
+            if(subBtn) subBtn.disabled = false;
+            thaiQIndex++; thaiNextQuestion();
+        }, 700);
     } else {
         onWrongFx("thaiComboBadge");
         if(!sessionThaiWrongStats[currentThaiWord]) sessionThaiWrongStats[currentThaiWord] = 0;
         sessionThaiWrongStats[currentThaiWord]++;
         thaiWordStats[currentThaiWord].wrong++;
+        if(subBtn) subBtn.disabled = false;
         
         document.getElementById("thaiInputBox").style.backgroundColor = "#ffcdd2";
-        
         document.getElementById("thaiCorrectAnswerDisplay").textContent = currentThaiWord;
         document.getElementById("thaiCorrectionModal").classList.add("active");
         speak(currentThaiWord, 'th-TH');
@@ -2184,8 +2608,12 @@ function saveAllDataToCloud() {
     let totalCurrentRoundScore = pendingMathScore + pendingAbcScore + pendingThaiScore;
 
     const totalBefore = getGrandTotal(); // ก่อนบวกคะแนนรอบนี้
+    mathScoreGlobal += pendingMathScore;
     abcScoreGlobal += pendingAbcScore;
     thaiScoreGlobal += pendingThaiScore;
+    if(typeof clearAdventureCheckpoint === 'function') clearAdventureCheckpoint();
+    if(typeof awardPetTreats === 'function') awardPetTreats(4);
+    if(typeof recordQuestEvent === 'function') recordQuestEvent('adventure');
     updateGrandTotal();
     recordDailyMission();
     renderPortalExtras();
@@ -2244,7 +2672,7 @@ function retrySave() {
  * PRACTICE & VOCAB 
  **********************************************/
 function startPracticeFromPortal() { 
-  if(words.length === 0) { alert("รอโหลดคำศัพท์สักครู่นะครับ"); return; } 
+  if(words.length === 0) { kidAlert("รอโหลดคำศัพท์สักครู่นะครับ...", { emoji: "⏳", title: "แป๊บนึงน้า" }); return; } 
   practiceIndex = 0; 
   showPage('practicePage'); 
   renderPractice(); 
@@ -2269,9 +2697,9 @@ function renderVocabTable() {
         if(currentFilters.search) { const t = currentFilters.search.toLowerCase(); const match = w.Vocabulary.toLowerCase().includes(t) || w["คำแปล"].includes(t); if(!match) return; }
         const tr = document.createElement("tr"); if(isMarked) tr.classList.add("marked-row"); tr.onclick = () => openWordModal(w, tr);
         const tdIdx = document.createElement("td"); tdIdx.textContent = realIndex; tdIdx.style.fontWeight = "bold"; tdIdx.style.color = "#888";
-        const tdVocab = document.createElement("td"); tdVocab.innerHTML = `<b style="font-size:1.2rem; color:var(--primary)">${w.Vocabulary}</b>`;
-        const tdRead = document.createElement("td"); tdRead.className = "col-read hidden-text"; tdRead.textContent = w["คำอ่านไทย"];
-        const tdMean = document.createElement("td"); tdMean.className = "col-mean hidden-text"; tdMean.textContent = w["คำแปล"];
+        const tdVocab = document.createElement("td"); tdVocab.innerHTML = `<b style="font-size:1.2rem; color:var(--primary)">${esc(w.Vocabulary)}</b>`;
+        const tdRead = document.createElement("td"); tdRead.className = "col-read" + (userSettings.showRead ? "" : " hidden-text"); tdRead.textContent = w["คำอ่านไทย"];
+        const tdMean = document.createElement("td"); tdMean.className = "col-mean" + (userSettings.showMean ? "" : " hidden-text"); tdMean.textContent = w["คำแปล"];
         tr.append(tdIdx, tdVocab, tdRead, tdMean); tbody.appendChild(tr);
     });
 }
@@ -2296,12 +2724,25 @@ async function resetWordStatus() {
     catch(e) { alert(e.message || e); }
 }
 
+let _cachedVoices = [];
+try {
+  if (window.speechSynthesis) {
+    const loadV = () => { _cachedVoices = window.speechSynthesis.getVoices() || []; };
+    loadV();
+    window.speechSynthesis.onvoiceschanged = loadV;
+  }
+} catch (e) {}
+
 function speak(text, lang = "en-US") {
-  if(!isSoundEnabled) return; window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 0.8;
-  const voices = window.speechSynthesis.getVoices();
-  if(lang === "en-US") { const f = voices.find(v => v.name.includes("Female") || v.name.includes("Google US English")); if(f) u.voice = f; } else if (lang === "th-TH") { const t = voices.find(v => v.lang === "th-TH"); if(t) u.voice = t; }
-  window.speechSynthesis.speak(u);
+  if(!isSoundEnabled || !text || !window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text)); u.lang = lang; u.rate = 0.85;
+    const voices = _cachedVoices.length ? _cachedVoices : (window.speechSynthesis.getVoices() || []);
+    if(lang === "en-US") { const f = voices.find(v => /Female|Google US English|Samantha/i.test(v.name) && /^en/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)); if(f) u.voice = f; }
+    else if (lang === "th-TH") { const t = voices.find(v => /^th/i.test(v.lang)); if(t) u.voice = t; }
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* บางเบราว์เซอร์ไม่รองรับเสียง */ }
 }
 
 /* =====================================================================
@@ -2310,7 +2751,7 @@ function speak(text, lang = "en-US") {
  * ===================================================================== */
 function esc(t) { return String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 const DEMO = /[?&]demo\b/.test(location.search);
-const DEFAULT_SETTINGS = { comboBonus: true, comboEvery: 5, comboStars: 2, thaiPts: 3 };
+const DEFAULT_SETTINGS = { comboBonus: true, comboEvery: 5, comboStars: 2, thaiPts: 3, allowFreePlay: true };
 let shopData = { settings: { ...DEFAULT_SETTINGS }, rewards: [], redemptions: [], spent: 0 };
 const KG = { me: null, data: null, kid: null, unlockedAt: 0, pzTab: "kids", pzKid: null, pendingSave: null, homeMembers: null, chan: null };
 let api = null;
@@ -2859,6 +3300,7 @@ function pzStarsHTML() {
       <div class="pz-grid4">${Object.entries(SUBJ).map(([s, l]) => `<div>${l}<b>${(+t[s] || 0).toLocaleString()}</b></div>`).join("")}</div>
       <div class="pz-hint" style="margin-top:8px;">💰 คงเหลือให้แลกรางวัล: <b style="color:#e8590c; font-size:1.1rem;">${Math.max(0, total - spent).toLocaleString()}</b> ดาว · เล่นไปแล้ว ${t.rounds || 0} รอบ</div>
     </div>
+    ${pzWeeklyChartHTML(k.id)}
     <div class="pz-sec"><h4>🎯 ภารกิจพิเศษ <small>กดเพื่อให้ดาว ${esc(k.name)}</small></h4>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">${D.tasks.map(x => `<button class="pz-task" onclick="pzAward('${esc(x.id)}')">${esc(x.icon)} ${esc(x.name)} <b>+${x.stars}</b></button>`).join("") || `<span class="pz-hint">ยังไม่มีภารกิจ เพิ่มด้านล่าง</span>`}</div>
       <details style="margin-top:10px;"><summary style="cursor:pointer; color:var(--purple); font-weight:600;">✏️ ตั้งค่าภารกิจ (ทำอะไรได้กี่ดาว)</summary>
@@ -3005,6 +3447,7 @@ function pzSettingsHTML() {
       <div class="pz-form">ตอบถูกติดกันครบ <input id="pzComboEvery" type="number" class="pz-input" style="width:64px;" min="2" max="20" value="${S.comboEvery}"> ข้อ
         ได้ <input id="pzComboStars" type="number" class="pz-input" style="width:64px;" min="0" max="20" value="${S.comboStars}"> ดาว</div>
       <div class="pz-form">🇹🇭 ภาษาไทย ตอบถูกได้ <input id="pzThaiPts" type="number" class="pz-input" style="width:64px;" min="1" max="10" value="${S.thaiPts}"> ดาว/คำ</div>
+      <label class="pz-switch"><input type="checkbox" id="pzAllowFreePlay" ${S.allowFreePlay !== false ? "checked" : ""}> 🎯 อนุญาตโหมดฝึกทีละวิชา (ได้ขนมสัตว์เลี้ยง ไม่นับดาวแลกรางวัล)</label>
       <div class="pz-hint">🧮 คณิตได้ดาวตามระดับชั้น (ป.1 = 2 … ป.6 = 8) · 🐰 ABC เปิดเสียง 1 / ปิดเสียง 2 ดาว ตอบผิด −1 · ล็อกระดับชั้นคณิตได้ที่แท็บ 👧 ลูก</div>
       <button class="pz-btn green" onclick="pzSaveSettings()">💾 บันทึกกติกา</button>
     </div>
@@ -3022,7 +3465,8 @@ async function pzSaveFamName() { const n = document.getElementById("pzFamNameIn"
 async function pzSaveSettings() {
   const num = (id, lo, hi, d) => Math.min(hi, Math.max(lo, parseInt(document.getElementById(id).value) || d));
   const settings = { ...(KG.data.fam?.settings || {}), comboBonus: document.getElementById("pzComboBonus").checked,
-    comboEvery: num("pzComboEvery", 2, 20, 5), comboStars: num("pzComboStars", 0, 20, 2), thaiPts: num("pzThaiPts", 1, 10, 3) };
+    comboEvery: num("pzComboEvery", 2, 20, 5), comboStars: num("pzComboStars", 0, 20, 2), thaiPts: num("pzThaiPts", 1, 10, 3),
+    allowFreePlay: document.getElementById("pzAllowFreePlay") ? document.getElementById("pzAllowFreePlay").checked : true };
   await pzRun(() => api.updFam(KG.me.family_id, { settings }), "บันทึกกติกาแล้ว ✓");
 }
 async function pzResetKid() {
@@ -3109,6 +3553,507 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-pzkid]"); if (!b) return;
   KG.pzKid = b.dataset.pzkid; renderPz();
 });
+
+/* =====================================================================
+ * 🌈 V2 KIDS FUN ENGINE: ธีมโลก · เซฟระหว่างด่าน · สัตว์เลี้ยง · ภารกิจ · มินิเกม · กราฟ 7 วัน
+ * ===================================================================== */
+function kidFunKey() { return "kg_fun_v2_" + (KG.kid?.id || "guest"); }
+function getKidFun() {
+  const def = {
+    world: "rainbow",
+    pet: { species: "dragon", xp: 0, treats: 2 },
+    quests: { day: todayKey(), maxCombo: 0, practice: 0, adventure: 0, mini: 0, chestClaimed: false },
+    checkpoint: null
+  };
+  try {
+    const raw = JSON.parse(localStorage.getItem(kidFunKey()) || "null");
+    if(!raw || typeof raw !== "object") return def;
+    const fun = {
+      world: raw.world || "rainbow",
+      pet: { ...def.pet, ...(raw.pet || {}) },
+      quests: raw.quests && raw.quests.day === todayKey() ? { ...def.quests, ...raw.quests } : def.quests,
+      checkpoint: raw.checkpoint || null
+    };
+    return fun;
+  } catch (e) { return def; }
+}
+function saveKidFun(fun) {
+  try { localStorage.setItem(kidFunKey(), JSON.stringify(fun)); } catch (e) {}
+}
+
+// ---------- 🌍 4 ธีมโลกผจญภัย ----------
+const WORLDS = [
+  { id: "rainbow", name: "ทุ่งสายรุ้ง", ico: "🌈", at: 0,   bg: "linear-gradient(135deg,#6dd5ff,#c4b5fd,#ff99cc)", deco: ["☁️","⭐","🎈","🌈","✨","🦋"] },
+  { id: "dino",    name: "ป่าไดโนเสาร์", ico: "🦕", at: 50,  bg: "linear-gradient(135deg,#51cf66,#94d82d,#ffd43b)", deco: ["🦕","🌿","🦖","🌋","🍃","🥚"] },
+  { id: "space",   name: "อวกาศดวงดาว", ico: "🚀", at: 150, bg: "linear-gradient(135deg,#1e1b4b,#5b21b6,#2563eb)", deco: ["🚀","🪐","⭐","🌙","✨","🛸"] },
+  { id: "ocean",   name: "โลกใต้ทะเล",  ico: "🧜‍♀️", at: 300, bg: "linear-gradient(135deg,#0ea5e9,#14b8a6,#67e8f9)", deco: ["🐠","🫧","🐙","🐚","🐳","🌊"] }
+];
+function renderWorldTheme() {
+  const fun = getKidFun(), total = getGrandTotal();
+  let w = WORLDS.find(x => x.id === fun.world) || WORLDS[0];
+  if(total < w.at) w = WORLDS[0];
+  document.body.dataset.world = w.id;
+  const wb = document.getElementById("worldBtn"); if(wb) wb.textContent = w.ico;
+  const deco = document.querySelectorAll(".sky-deco span");
+  w.deco.forEach((em, i) => { if(deco[i]) deco[i].textContent = em; });
+}
+function openWorldPicker() {
+  sfx("tap");
+  const fun = getKidFun(), total = getGrandTotal();
+  document.getElementById("worldGrid").innerHTML = WORLDS.map(w => {
+    const ok = total >= w.at, sel = fun.world === w.id && ok;
+    return `<button class="world-opt ${sel ? 'sel' : ''} ${ok ? '' : 'locked'}" style="background:${w.bg}" onclick="pickWorld('${w.id}')">
+      <span class="ico">${w.ico}</span>${w.name}<small>${ok ? (sel ? '✓ ใช้อยู่' : 'กดเพื่อใช้') : `🔒 ครบ ${w.at} ดาว`}</small></button>`;
+  }).join("");
+  document.getElementById("worldModal").classList.add("active");
+}
+function closeWorldPicker() { document.getElementById("worldModal").classList.remove("active"); }
+function pickWorld(id) {
+  const w = WORLDS.find(x => x.id === id), total = getGrandTotal();
+  if(!w) return;
+  if(total < w.at) { sfx("wrong"); kidAlert(`สะสมดาวให้ครบ <b>${w.at}</b> ดาว เพื่อปลดล็อกโลก <b>${w.name}</b> นะ!`, { emoji: w.ico, title: "ยังไม่ปลดล็อก", button: "สู้ๆ! 💪" }); return; }
+  const fun = getKidFun(); fun.world = w.id; saveKidFun(fun);
+  renderWorldTheme(); closeWorldPicker(); sfx("levelup"); confetti(60); showPraise(`${w.ico} ${w.name}!`);
+}
+
+// ---------- 💾 เซฟความคืบหน้าระหว่างด่าน + ออกกลางเกมอย่างปลอดภัย ----------
+function saveAdventureCheckpoint(stage, mathSc, abcSc) {
+  const fun = getKidFun();
+  fun.checkpoint = { stage, mathScore: mathSc || 0, abcScore: abcSc || 0, savedAt: Date.now() };
+  saveKidFun(fun);
+}
+function clearAdventureCheckpoint() {
+  const fun = getKidFun(); fun.checkpoint = null; saveKidFun(fun);
+}
+function renderCheckpointBanner() {
+  const banner = document.getElementById("resumeBanner"), txt = document.getElementById("resumeText");
+  if(!banner) return;
+  const cp = getKidFun().checkpoint;
+  const fresh = cp && (Date.now() - (cp.savedAt || 0) < 24 * 3600e3);
+  banner.classList.toggle("show", !!fresh);
+  if(fresh && txt) {
+    txt.textContent = cp.stage === 'thai'
+      ? `⛵ เล่นค้างไว้ที่ เกาะ 3 ภาษาไทย (คณิต +${cp.mathScore} · ABC +${cp.abcScore})`
+      : `⛵ เล่นค้างไว้ที่ เกาะ 2 อังกฤษ (คณิต +${cp.mathScore})`;
+  }
+}
+function resumeAdventure() {
+  const cp = getKidFun().checkpoint;
+  if(!cp) return openMathGame(false);
+  freePlayMode = null;
+  pendingMathScore = cp.mathScore || 0;
+  pendingAbcScore = cp.abcScore || 0;
+  pendingThaiScore = 0;
+  sfx("tap");
+  if(cp.stage === 'thai') prepThaiGame();
+  else showPage('homePage');
+}
+function discardCheckpoint() {
+  clearAdventureCheckpoint(); renderCheckpointBanner(); sfx("tap");
+}
+function confirmExitGame(fromPage) {
+  sfx("tap");
+  const isFree = !!freePlayMode;
+  kidAlert(isFree ? "อยากกลับหน้าเมนูหลักใช่ไหม?" : "จะพักกลับหน้าเมนูหลักก่อนไหม?<br><small>(ถ้าผ่านด่านก่อนหน้าแล้ว ระบบเซฟไว้ให้แล้วนะ)</small>", {
+    emoji: "🦉", title: "พักแป๊บนึง", button: "🏠 กลับหน้าหลัก", cancel: "เล่นต่อเลย!",
+    onClose: () => { freePlayMode = null; showPage('portalPage'); }
+  });
+}
+function openFreeStage(stage) {
+  if(shopData.settings.allowFreePlay === false) return;
+  sfx("tap");
+  if(stage === 'math') return openMathGame(true);
+  if(stage === 'abc') {
+    if(words.length < 4) { kidAlert("รอโหลดคำศัพท์แป๊บนึงนะ...", { emoji: "⏳" }); return; }
+    freePlayMode = 'abc'; showPage('homePage'); return;
+  }
+  if(stage === 'thai') {
+    if(thaiWordsDB.length === 0) { kidAlert("รอโหลดคำภาษาไทยแป๊บนึงนะ...", { emoji: "⏳" }); return; }
+    freePlayMode = 'thai'; prepThaiGame();
+  }
+}
+
+// ---------- 🐣 สัตว์เลี้ยงคู่ใจ (4 สายพันธุ์ · โตได้ 4 ขั้น) ----------
+const PET_SPECIES = [
+  { id: "dragon",  name: "น้องมังกร",    stages: ["🥚","🐣","🐲","🐉"], titles: ["ไข่มังกร","ลูกมังกรน้อย","มังกรไฟซน","ราชาแห่งมังกร"] },
+  { id: "unicorn", name: "น้องยูนิคอร์น", stages: ["🥚","🐴","🦄","✨"], titles: ["ไข่สายรุ้ง","ลูกม้าวิเศษ","ยูนิคอร์นน้อย","ยูนิคอร์นเทพ"] },
+  { id: "cat",     name: "น้องเหมียว",    stages: ["🥚","🐱","😺","🦁"], titles: ["ไข่เหมียว","ลูกแมวน้อย","เหมียวจอมซน","สิงโตทองคำ"] },
+  { id: "dino",    name: "น้องไดโน",     stages: ["🥚","🦎","🦕","🦖"], titles: ["ไข่ไดโนเสาร์","เบบี๋ไดโน","ไดโนคอยาว","ทีเร็กซ์สุดเท่"] }
+];
+const PET_XP_STEPS = [0, 5, 15, 30];
+function petStageOf(xp) { return xp >= 30 ? 3 : xp >= 15 ? 2 : xp >= 5 ? 1 : 0; }
+function awardPetTreats(n) {
+  if(!(n > 0)) return;
+  const fun = getKidFun();
+  fun.pet.treats = (fun.pet.treats || 0) + n;
+  saveKidFun(fun);
+  renderPetWidget();
+}
+function renderPetWidget() {
+  const icoEl = document.getElementById("petStageIco"); if(!icoEl) return;
+  const fun = getKidFun(), p = fun.pet;
+  const sp = PET_SPECIES.find(x => x.id === p.species) || PET_SPECIES[0];
+  const st = petStageOf(p.xp || 0);
+  const nextXp = PET_XP_STEPS[st + 1] || PET_XP_STEPS[3];
+  const prevXp = PET_XP_STEPS[st] || 0;
+  const pct = st >= 3 ? 100 : Math.min(100, Math.round(((p.xp - prevXp) / Math.max(1, nextXp - prevXp)) * 100));
+  icoEl.textContent = sp.stages[st];
+  document.getElementById("petNameDisplay").textContent = sp.titles[st];
+  document.getElementById("petStageBadge").textContent = st >= 3 ? "👑 โตเต็มวัย!" : `ขั้น ${st + 1}/4`;
+  document.getElementById("petSubText").textContent = st >= 3
+    ? `น้องมีความสุขมาก! (กินไปแล้ว ${p.xp} 🍎)`
+    : `อีก ${Math.max(1, nextXp - p.xp)} 🍎 จะโตเป็น ${sp.titles[st + 1]}!`;
+  document.getElementById("petXpFill").style.width = pct + "%";
+  const btn = document.getElementById("petFeedBtn");
+  btn.textContent = `🍎 ป้อน (${p.treats || 0})`;
+  btn.disabled = !(p.treats > 0);
+}
+function feedPet() {
+  const fun = getKidFun(), p = fun.pet;
+  if(!(p.treats > 0)) return;
+  const before = petStageOf(p.xp || 0);
+  p.treats -= 1; p.xp = (p.xp || 0) + 1;
+  saveKidFun(fun);
+  const after = petStageOf(p.xp);
+  const ico = document.getElementById("petStageIco");
+  if(ico) { ico.classList.remove("eat"); void ico.offsetWidth; ico.classList.add("eat"); }
+  renderPetWidget();
+  if(after > before) {
+    const sp = PET_SPECIES.find(x => x.id === p.species) || PET_SPECIES[0];
+    sfx("levelup"); confetti(150);
+    kidAlert(`น้องโตขึ้นแล้ว! เป็น <b>${sp.titles[after]}</b> 🎉`, { emoji: sp.stages[after], title: "ว้าว! วิวัฒนาการ!", button: "น่ารักจัง! 💖" });
+  } else {
+    sfx("correct"); spawnFloatStar(ico, "💖 +1"); showPraise("งั่มๆ อร่อยจัง! 🍎");
+  }
+}
+function openPetPicker() {
+  sfx("tap");
+  const fun = getKidFun(), st = petStageOf(fun.pet.xp || 0);
+  document.getElementById("petGrid").innerHTML = PET_SPECIES.map(sp => {
+    const sel = sp.id === fun.pet.species;
+    return `<button class="world-opt ${sel ? 'sel' : ''}" style="background:linear-gradient(135deg,#ffd43b,#ff922b)" onclick="pickPetSpecies('${sp.id}')">
+      <span class="ico">${sp.stages[Math.max(1, st)]}</span>${sp.name}<small>${sel ? '✓ เลี้ยงอยู่' : 'กดเพื่อเลือก'}</small></button>`;
+  }).join("");
+  document.getElementById("petModal").classList.add("active");
+}
+function closePetPicker() { document.getElementById("petModal").classList.remove("active"); }
+function pickPetSpecies(id) {
+  const fun = getKidFun(); fun.pet.species = id; saveKidFun(fun);
+  renderPetWidget(); closePetPicker(); sfx("correct"); confetti(40);
+}
+
+// ---------- 🎁 ภารกิจรายวัน & หีบสมบัติ ----------
+function recordQuestEvent(kind, val) {
+  const fun = getKidFun(), q = fun.quests;
+  if(kind === 'correct') q.maxCombo = Math.max(q.maxCombo || 0, val || 0);
+  else if(kind === 'practice') q.practice = (q.practice || 0) + 1;
+  else if(kind === 'adventure') q.adventure = (q.adventure || 0) + 1;
+  else if(kind === 'mini') q.mini = (q.mini || 0) + 1;
+  saveKidFun(fun);
+  renderDailyQuests();
+}
+function renderDailyQuests() {
+  const box = document.getElementById("questList"); if(!box) return;
+  const fun = getKidFun(), q = fun.quests;
+  const list = [
+    { ico: "🔥", text: "ตอบถูกติดกัน 5 ข้อ", done: (q.maxCombo || 0) >= 5, prog: `${Math.min(5, q.maxCombo || 0)}/5` },
+    { ico: "🎮", text: "ฝึกซ้อมหรือเล่นมินิเกม 1 รอบ", done: (q.practice || 0) + (q.mini || 0) + (q.adventure || 0) >= 1, prog: (q.practice || 0) + (q.mini || 0) + (q.adventure || 0) >= 1 ? "ครบ!" : "0/1" },
+    { ico: "🏆", text: "เล่นผจญภัย 3 ด่าน หรือ มินิเกม 2 รอบ", done: (q.adventure || 0) >= 1 || (q.mini || 0) >= 2, prog: (q.adventure || 0) >= 1 ? "ครบ!" : `${Math.min(2, q.mini || 0)}/2` }
+  ];
+  const doneCnt = list.filter(x => x.done).length;
+  document.getElementById("questCountTxt").textContent = `${doneCnt}/${list.length}`;
+  box.innerHTML = list.map(x => `<div class="quest-row ${x.done ? 'done' : ''}"><span>${x.done ? '✅' : x.ico}</span><span>${x.text}</span><span class="q-st">${x.prog}</span></div>`).join("");
+  const btn = document.getElementById("chestBtn");
+  if(q.chestClaimed) {
+    btn.disabled = true; btn.classList.remove("ready"); btn.textContent = "🎉 เปิดหีบสมบัติวันนี้เรียบร้อยแล้ว! พรุ่งนี้มาใหม่นะ";
+  } else if(doneCnt === list.length) {
+    btn.disabled = false; btn.classList.add("ready"); btn.textContent = "🎁 เปิดหีบสมบัติรับ +5 🍎 ขนมสัตว์เลี้ยง!";
+  } else {
+    btn.disabled = true; btn.classList.remove("ready"); btn.textContent = `🔒 เหลืออีก ${list.length - doneCnt} ภารกิจเพื่อเปิดหีบสมบัติ`;
+  }
+}
+function openDailyChest() {
+  const fun = getKidFun();
+  if(fun.quests.chestClaimed) return;
+  fun.quests.chestClaimed = true;
+  fun.pet.treats = (fun.pet.treats || 0) + 5;
+  saveKidFun(fun);
+  renderDailyQuests(); renderPetWidget();
+  sfx("fanfare"); confetti(200);
+  kidAlert("เปิดหีบสมบัติสำเร็จ!<br>ได้รับขนมสัตว์เลี้ยงพิเศษ <b style='font-size:1.5rem; color:#e8590c;'>+5 🍎</b> เอาไปป้อนน้องกันเลย!", {
+    emoji: "🎁", title: "เย้! สมบัติของคนเก่ง!", button: "ไปป้อนน้องกัน! 🐣"
+  });
+}
+
+// ---------- 🏆 บอร์ดพี่น้องในบ้าน (แสดงอัตโนมัติเมื่อมีลูก >= 2 คน) ----------
+function renderFamilyBoard() {
+  const el = document.getElementById("familyBoard"); if(!el) return;
+  const kids = KG.data?.kids || [];
+  if(kids.length < 2) { el.style.display = "none"; return; }
+  const ranked = kids.map(k => ({ k, total: totalOf(k.id) })).sort((a, b) => b.total - a.total);
+  const medals = ["🥇","🥈","🥉"];
+  el.style.display = "block";
+  el.innerHTML = `<h3>🏆 กระดานดาวพี่น้องในบ้าน</h3>` + ranked.map((x, i) => `
+    <div class="fam-row ${x.k.id === KG.kid?.id ? 'me' : ''}">
+      <span class="rk">${medals[i] || (i + 1)}</span>
+      <span class="av">${esc(x.k.avatar || '👦')}</span>
+      <span>${esc(x.k.name)}${x.k.id === KG.kid?.id ? ' <small style="color:#e8590c;">(หนู)</small>' : ''}</span>
+      <span class="st">⭐ ${x.total.toLocaleString()}</span>
+    </div>`).join("");
+}
+
+// ---------- 📊 กราฟพัฒนาการ 7 วันล่าสุด (โซนผู้ปกครอง) ----------
+function pzWeeklyChartHTML(kidId) {
+  const rounds = (KG.data?.rounds || []).filter(r => r.kid_id === kidId);
+  const days = [];
+  const thDays = ["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
+  for(let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const key = dayKeyOf(d);
+    const dayR = rounds.filter(r => dayKeyOf(r.played_at) === key);
+    const stars = dayR.reduce((a, r) => a + (+r.math || 0) + (+r.abc || 0) + (+r.thai || 0), 0);
+    days.push({ lbl: i === 0 ? "วันนี้" : thDays[d.getDay()], stars, count: dayR.length });
+  }
+  const maxS = Math.max(10, ...days.map(x => x.stars));
+  const weekSum = days.reduce((a, x) => a + x.stars, 0);
+  const weekRounds = days.reduce((a, x) => a + x.count, 0);
+  return `<div class="pz-sec"><h4>📊 พัฒนาการ 7 วันล่าสุด <small>${weekRounds} รอบ · +${weekSum.toLocaleString()} ⭐</small></h4>
+    <div class="pz-chart"><div class="pz-chart-bars">
+      ${days.map(d => {
+        const h = d.stars > 0 ? Math.max(14, Math.round(d.stars / maxS * 92)) : 6;
+        return `<div class="pz-bar-col"><span class="pz-bar-val">${d.stars || ""}</span>
+          <div class="pz-bar3d ${d.stars ? '' : 'empty'}" style="height:${h}px" title="${d.lbl}: ${d.stars} ดาว (${d.count} รอบ)"></div>
+          <span class="pz-bar-lbl">${d.lbl}</span></div>`;
+      }).join("")}
+    </div></div></div>`;
+}
+
+// ---------- 🎮 มินิเกมเสริมความสนุก (จับคู่ศัพท์ · สูตรคูณ · ฟังแล้วทายไว) ----------
+const STARTER_WORDS = [
+  { Vocabulary: "Cat", "คำแปล": "แมว" }, { Vocabulary: "Dog", "คำแปล": "สุนัข" },
+  { Vocabulary: "Sun", "คำแปล": "พระอาทิตย์" }, { Vocabulary: "Star", "คำแปล": "ดาว" },
+  { Vocabulary: "Fish", "คำแปล": "ปลา" }, { Vocabulary: "Bird", "คำแปล": "นก" },
+  { Vocabulary: "Apple", "คำแปล": "แอปเปิล" }, { Vocabulary: "Milk", "คำแปล": "นม" },
+  { Vocabulary: "Book", "คำแปล": "หนังสือ" }, { Vocabulary: "Tree", "คำแปล": "ต้นไม้" }
+];
+let miniTimerId = null;
+function miniStopTimers() { clearInterval(miniTimerId); miniTimerId = null; }
+function miniWordPool() {
+  const good = (words || []).filter(w => w.Vocabulary && w["คำแปล"] && w.Vocabulary.length <= 16);
+  return good.length >= 6 ? good : STARTER_WORDS;
+}
+function openMiniHub() {
+  sfx("tap"); miniStopTimers(); showPage("miniPage");
+  document.getElementById("miniContent").innerHTML = `
+    <div class="stage-banner mini">
+      <div class="kid-modal-emoji" style="font-size:3rem; margin:0;">🎮</div>
+      <h2 style="margin:0; color:#fff;">ลานมินิเกมแสนสนุก</h2>
+      <div style="font-size:0.88rem; opacity:0.92;">เล่นสนุก + ได้ขนม 🍎 ไปเลี้ยงสัตว์เลี้ยง!</div>
+    </div>
+    <div class="mini-grid">
+      <button class="mini-card candy-purple" onclick="startMemoryGame()">
+        <span class="ico">🃏</span><div><b>จับคู่คำศัพท์ (Memory Flip)</b><small>พลิกการ์ดจับคู่คำอังกฤษ ↔ คำแปลไทย 6 คู่</small></div>
+      </button>
+      <button class="mini-card candy-blue" onclick="openTimesTableMenu()">
+        <span class="ico">✖️</span><div><b>สนามฝึกสูตรคูณ (แม่ 2–12)</b><small>เลือกแม่สูตรคูณที่อยากฝึก เล่นไว 10 ข้อ!</small></div>
+      </button>
+      <button class="mini-card candy-pink" onclick="startSpeedListen()">
+        <span class="ico">🎧</span><div><b>ฟังแล้วทายไว (Speed Listen)</b><small>ฟังเสียงภาษาอังกฤษแล้วจิ้มคำให้ถูก 8 ข้อ!</small></div>
+      </button>
+    </div>
+    <button class="btn-back" style="width:100%; margin-top:10px;" onclick="showPage('portalPage')">🏠 กลับเมนูหลัก</button>
+  `;
+}
+
+// 1) จับคู่คำศัพท์ Memory Flip
+let memState = null;
+function startMemoryGame() {
+  sfx("tap");
+  const pool = shuffleArray([...miniWordPool()]).slice(0, 6);
+  const deck = [];
+  pool.forEach((w, idx) => {
+    deck.push({ id: idx, side: 'en', text: w.Vocabulary, speak: w.Vocabulary, open: false, matched: false });
+    deck.push({ id: idx, side: 'th', text: w["คำแปล"], speak: null, open: false, matched: false });
+  });
+  memState = { deck: shuffleArray(deck), picked: [], moves: 0, matched: 0, lock: false };
+  renderMemoryGame();
+}
+function renderMemoryGame() {
+  const s = memState;
+  document.getElementById("miniContent").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <button class="mini-exit-btn" onclick="openMiniHub()">⬅ กลับ</button>
+      <b style="color:var(--purple);">🃏 จับคู่ ${s.matched}/6</b>
+      <span class="timer-chip">เปิด ${s.moves} ครั้ง</span>
+    </div>
+    <div class="mem-grid">${s.deck.map((c, i) => `
+      <button class="mem-card ${c.matched ? 'matched' : c.open ? 'open' : ''}" onclick="flipMemCard(${i})">
+        ${c.open || c.matched ? esc(c.text) : '❓'}
+      </button>`).join("")}
+    </div>
+    <div style="font-size:0.85rem; color:#8a7aa8;">แตะการ์ดเพื่อจับคู่คำอังกฤษกับคำแปลไทย!</div>
+  `;
+}
+function flipMemCard(i) {
+  const s = memState; if(!s || s.lock) return;
+  const c = s.deck[i]; if(c.open || c.matched) return;
+  c.open = true; sfx("tap");
+  if(c.speak) speak(c.speak, 'en-US');
+  s.picked.push(i);
+  renderMemoryGame();
+  if(s.picked.length === 2) {
+    s.moves++; s.lock = true;
+    const [a, b] = s.picked.map(idx => s.deck[idx]);
+    if(a.id === b.id && a.side !== b.side) {
+      a.matched = b.matched = true; s.matched++; s.picked = []; s.lock = false;
+      sfx("correct"); confetti(30); showPraise("จับคู่ถูก! 🎉");
+      renderMemoryGame();
+      if(s.matched === 6) {
+        setTimeout(() => {
+          sfx("fanfare"); confetti(150);
+          awardPetTreats(2); recordQuestEvent('mini');
+          kidAlert(`เก่งมาก! จับคู่ครบ 6 คู่ใน <b>${s.moves}</b> ครั้ง<br>รับขนมสัตว์เลี้ยง <b style="color:#e8590c;">+2 🍎</b>`, {
+            emoji: "🃏", title: "ชนะแล้ว!", button: "เล่นอีกรอบ", cancel: "กลับลานมินิเกม",
+            onClose: startMemoryGame
+          });
+        }, 450);
+      }
+    } else {
+      setTimeout(() => { a.open = b.open = false; s.picked = []; s.lock = false; renderMemoryGame(); }, 780);
+    }
+  }
+}
+
+// 2) สนามฝึกสูตรคูณ Times Table Arena
+let ttState = null;
+function openTimesTableMenu() {
+  sfx("tap");
+  document.getElementById("miniContent").innerHTML = `
+    <div class="stage-banner math">
+      <h2 style="margin:0; color:#fff;">✖️ สนามฝึกสูตรคูณ</h2>
+      <div style="font-size:0.88rem;">เลือกแม่สูตรคูณที่อยากฝึก (10 ข้อ)</div>
+    </div>
+    <div class="tt-grid">
+      ${[2,3,4,5,6,7,8,9,10,11,12].map(n => `<button class="tt-btn" onclick="startTimesTable(${n})">แม่ ${n}</button>`).join("")}
+      <button class="tt-btn sel" onclick="startTimesTable(0)">🎲 สุ่ม</button>
+    </div>
+    <button class="btn-back" style="width:100%; margin-top:10px;" onclick="openMiniHub()">⬅ กลับลานมินิเกม</button>
+  `;
+}
+function startTimesTable(base) {
+  sfx("tap");
+  ttState = { base, idx: 0, ok: 0, total: 10, lock: false };
+  nextTimesQ();
+}
+function nextTimesQ() {
+  const s = ttState; if(!s) return;
+  if(s.idx >= s.total) {
+    sfx("fanfare"); confetti(150);
+    const treats = s.ok >= 8 ? 3 : 2;
+    awardPetTreats(treats); recordQuestEvent('mini');
+    document.getElementById("miniContent").innerHTML = `
+      <div class="kid-modal-emoji">🏆</div>
+      <h2 style="color:var(--purple); margin:0;">จบสูตรคูณแล้ว!</h2>
+      <p style="font-size:1.2rem;">ตอบถูก <b style="color:#2b8a3e; font-size:1.7rem;">${s.ok} / ${s.total}</b> ข้อ · ได้ขนม <b style="color:#e8590c;">+${treats} 🍎</b></p>
+      <button class="btn-main candy-blue" onclick="startTimesTable(${s.base})">🔄 ฝึกอีกรอบ</button>
+      <button class="btn-back" style="width:100%; margin-top:10px;" onclick="openTimesTableMenu()">เลือกแม่สูตรคูณอื่น</button>
+    `;
+    return;
+  }
+  s.lock = false;
+  const a = s.base || rnd(2, 12), b = rnd(2, 12), ans = a * b;
+  const opts = new Set([ans]);
+  while(opts.size < 4) { const cand = Math.max(2, ans + rnd(-3, 3) * (Math.random() > 0.5 ? a : 1) + rnd(-4, 4)); opts.add(cand); }
+  const choices = shuffleArray([...opts]);
+  document.getElementById("miniContent").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="mini-exit-btn" onclick="openTimesTableMenu()">⬅ ออก</button>
+      <b style="color:var(--purple);">ข้อ ${s.idx + 1}/${s.total}</b>
+      <span class="timer-chip">✅ ${s.ok}</span>
+    </div>
+    <div class="bar-track" style="margin:10px 0;"><div class="bar-fill progress" style="width:${(s.idx/s.total)*100}%"></div></div>
+    <div class="math-q" style="font-size:3rem; margin:16px 0;">${a} × ${b} = ?</div>
+    <div class="choices-grid">${choices.map(c => `<button class="choice-btn" onclick="ansTimesTable(this, ${c === ans}, ${ans})">${c}</button>`).join("")}</div>
+  `;
+}
+function ansTimesTable(btn, isOk, ans) {
+  const s = ttState; if(!s || s.lock) return;
+  s.lock = true;
+  const all = document.querySelectorAll("#miniContent .choice-btn");
+  all.forEach(b => b.disabled = true);
+  if(isOk) {
+    s.ok++; btn.classList.add("correct-anim");
+    sfx("correct"); spawnFloatStar(btn, "+🍎"); confetti(25); showPraise();
+    setTimeout(() => { s.idx++; nextTimesQ(); }, 650);
+  } else {
+    btn.classList.add("wrong-anim"); sfx("wrong");
+    all.forEach(b => { if(parseInt(b.textContent) === ans) b.classList.add("correct-anim"); });
+    setTimeout(() => { s.idx++; nextTimesQ(); }, 1300);
+  }
+}
+
+// 3) ฟังแล้วทายไว Speed Listening
+let slState = null;
+function startSpeedListen() {
+  sfx("tap");
+  const pool = shuffleArray([...miniWordPool()]).slice(0, 8);
+  slState = { pool, idx: 0, ok: 0, lock: false };
+  nextSpeedListen();
+}
+function nextSpeedListen() {
+  const s = slState; if(!s) return;
+  if(s.idx >= s.pool.length) {
+    sfx("fanfare"); confetti(150);
+    const treats = s.ok >= 6 ? 3 : 2;
+    awardPetTreats(treats); recordQuestEvent('mini');
+    document.getElementById("miniContent").innerHTML = `
+      <div class="kid-modal-emoji">🎧</div>
+      <h2 style="color:var(--purple); margin:0;">หูทิพย์สุดยอด!</h2>
+      <p style="font-size:1.2rem;">ฟังถูก <b style="color:#2b8a3e; font-size:1.7rem;">${s.ok} / ${s.pool.length}</b> ข้อ · ได้ขนม <b style="color:#e8590c;">+${treats} 🍎</b></p>
+      <button class="btn-main candy-pink" onclick="startSpeedListen()">🔄 เล่นอีกรอบ</button>
+      <button class="btn-back" style="width:100%; margin-top:10px;" onclick="openMiniHub()">⬅ กลับลานมินิเกม</button>
+    `;
+    return;
+  }
+  s.lock = false;
+  const cur = s.pool[s.idx];
+  const allP = miniWordPool();
+  const choices = shuffleArray([cur, ...pickOthers(allP, cur, 3)]);
+  document.getElementById("miniContent").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="mini-exit-btn" onclick="openMiniHub()">⬅ ออก</button>
+      <b style="color:var(--purple);">🎧 ข้อ ${s.idx + 1}/${s.pool.length}</b>
+      <span class="timer-chip">✅ ${s.ok}</span>
+    </div>
+    <div class="bar-track" style="margin:10px 0;"><div class="bar-fill progress" style="width:${(s.idx/s.pool.length)*100}%"></div></div>
+    <p style="color:#6b5b8a; font-weight:700;">กดฟังเสียงแล้วเลือกคำที่ได้ยิน!</p>
+    <button class="btn-sound candy-pink" style="margin:8px auto 14px;" onclick="speak(slState.pool[slState.idx].Vocabulary, 'en-US')">🔊</button>
+    <div class="choices-grid" id="slChoices"></div>
+  `;
+  const box = document.getElementById("slChoices");
+  choices.forEach(w => {
+    const b = document.createElement("button");
+    b.className = "choice-btn";
+    b.style.flexDirection = "column";
+    b.innerHTML = `<span style="font-size:1.25rem;">${esc(w.Vocabulary)}</span><small style="font-size:0.82rem; opacity:0.75;">${esc(w["คำแปล"])}</small>`;
+    b.onclick = () => {
+      if(s.lock) return; s.lock = true;
+      const all = box.querySelectorAll(".choice-btn"); all.forEach(x => x.disabled = true);
+      if(w.Vocabulary === cur.Vocabulary) {
+        s.ok++; b.classList.add("correct-anim"); sfx("correct"); spawnFloatStar(b, "+🎧"); confetti(25); showPraise();
+        setTimeout(() => { s.idx++; nextSpeedListen(); }, 750);
+      } else {
+        b.classList.add("wrong-anim"); sfx("wrong");
+        all.forEach((x, idx) => { if(choices[idx].Vocabulary === cur.Vocabulary) x.classList.add("correct-anim"); });
+        speak(cur.Vocabulary, 'en-US');
+        setTimeout(() => { s.idx++; nextSpeedListen(); }, 1500);
+      }
+    };
+    box.appendChild(b);
+  });
+  speak(cur.Vocabulary, 'en-US');
+}
+
 window.addEventListener("load", boot);
 </script>
 <script>

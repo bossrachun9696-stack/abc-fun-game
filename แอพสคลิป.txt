@@ -1,0 +1,222 @@
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var action = e.parameter.action;
+  
+  // ป้องกัน Cache ฝั่ง Server
+  var headers = {
+    "Cache-Control": "no-cache, no-store, must-revalidate",
+    "Pragma": "no-cache",
+    "Expires": "0"
+  };
+
+  if (action === "getReport") {
+    // ------------------------------------------
+    // 1. ดึงข้อมูลรายงาน ABC (จากชีต Report)
+    // ------------------------------------------
+    var reportSheet = ss.getSheetByName("Report");
+    var history = [];
+    var totalStars = 0;
+    var totalRounds = 0;
+
+    if (reportSheet) {
+      var data = reportSheet.getDataRange().getValues();
+      if (data.length > 1) {
+        totalRounds = data.length - 1; 
+        for (var i = 1; i < data.length; i++) {
+          var score = parseInt(data[i][1]); 
+          if (!isNaN(score)) { totalStars += score; }
+          
+          if (i >= data.length - 20) {
+             history.push({
+               timestamp: data[i][0],
+               stars: data[i][1],
+               rounds: 1,
+               wrong: data[i][3]
+             });
+          }
+        }
+      }
+    }
+
+    // ------------------------------------------
+    // 2. ดึงข้อมูลรายงานภาษาไทย (จากชีต Report_Thai)
+    // ------------------------------------------
+    var reportThaiSheet = ss.getSheetByName("Report_Thai");
+    var thaiHistory = [];
+    var totalThaiStars = 0;
+    var totalThaiRounds = 0;
+
+    if (reportThaiSheet) {
+      var dataThai = reportThaiSheet.getDataRange().getValues();
+      if (dataThai.length > 1) {
+        totalThaiRounds = dataThai.length - 1; 
+        for (var j = 1; j < dataThai.length; j++) {
+          var scoreThai = parseInt(dataThai[j][1]); 
+          if (!isNaN(scoreThai)) { totalThaiStars += scoreThai; }
+          
+          if (j >= dataThai.length - 20) {
+             thaiHistory.push({
+               timestamp: dataThai[j][0],
+               stars: dataThai[j][1],
+               rounds: 1,
+               wrong: dataThai[j][3]
+             });
+          }
+        }
+      }
+    }
+
+    // ส่งคืนประวัติของทั้ง 2 วิชา
+    return ContentService.createTextOutput(JSON.stringify({
+      history: history.reverse(),
+      thaiHistory: thaiHistory.reverse(),
+      summary: {
+        stars: totalStars,
+        rounds: totalRounds,
+        thaiStars: totalThaiStars,
+        thaiRounds: totalThaiRounds
+      }
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // ------------------------------------------
+  // ส่วนดึงคำศัพท์ (ดึงทั้ง ABC และ ไทย พร้อมกัน)
+  // ------------------------------------------
+  
+  // คำศัพท์ ABC
+  var sheet = ss.getSheetByName("Sheet1") || ss.getSheets()[0];
+  var data = sheet.getDataRange().getValues();
+  var words = [];
+  for (var i = 1; i < data.length; i++) {
+    if(data[i][0] != "") { 
+      words.push({ 
+        "Vocabulary": data[i][0], 
+        "คำอ่านไทย": data[i][1], 
+        "คำแปล": data[i][2] 
+      });
+    }
+  }
+
+  // คำศัพท์ภาษาไทย
+  var thaiSheet = ss.getSheetByName("ภาษาไทย");
+  var thaiWords = [];
+  if (thaiSheet) {
+    var thaiData = thaiSheet.getRange("B2:B" + thaiSheet.getLastRow()).getValues();
+    for (var k = 0; k < thaiData.length; k++) {
+      if (thaiData[k][0] && thaiData[k][0].toString().trim() !== "") {
+        thaiWords.push(thaiData[k][0].toString().trim());
+      }
+    }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({
+    words: words,
+    abcWords: words, // สำรองไว้เผื่อใช้
+    thaiWords: thaiWords,
+    qaConversations: getQAConversationsData()
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // เช็คหรือสร้างชีต Report (ABC)
+  var sheetAbc = ss.getSheetByName("Report");
+  if (!sheetAbc) {
+    sheetAbc = ss.insertSheet("Report");
+    sheetAbc.appendRow(["วันที่/เวลา", "คะแนน", "รอบ", "คำที่ผิด"]);
+  }
+
+  // เช็คหรือสร้างชีต Report_Thai (ภาษาไทย)
+  var sheetThai = ss.getSheetByName("Report_Thai");
+  if (!sheetThai) {
+    sheetThai = ss.insertSheet("Report_Thai");
+    sheetThai.appendRow(["วันที่/เวลา", "คะแนน", "รอบ", "คำที่ผิด"]);
+  }
+
+  try {
+    var data = JSON.parse(e.postData.contents);
+
+    // กรณีขอลบข้อมูลคะแนน
+    if (data.action === "reset") {
+      var lastRowAbc = sheetAbc.getLastRow();
+      if (lastRowAbc > 1) sheetAbc.deleteRows(2, lastRowAbc - 1);
+      
+      var lastRowThai = sheetThai.getLastRow();
+      if (lastRowThai > 1) sheetThai.deleteRows(2, lastRowThai - 1);
+      
+      return ContentService.createTextOutput("Reset Success").setMimeType(ContentService.MimeType.TEXT);
+    }
+
+    // กรณีบันทึกข้อมูลรวม 3 ด่าน (จากโค้ด HTML ใหม่)
+    if (data.action === "save_all") {
+      var now = new Date();
+      // บันทึก ABC
+      if (data.abcStars !== undefined) {
+        sheetAbc.appendRow([now, Number(data.abcStars), 1, data.abcWrong || ""]);
+      }
+      // บันทึก ภาษาไทย
+      if (data.thaiStars !== undefined) {
+        sheetThai.appendRow([now, Number(data.thaiStars), 1, data.thaiWrong || ""]);
+      }
+      return ContentService.createTextOutput("Save All Success").setMimeType(ContentService.MimeType.TEXT);
+    }
+
+    // กรณีบันทึกแบบเก่า (สำรองเผื่อมีระบบเก่าเรียกใช้)
+    sheetAbc.appendRow([
+      new Date(),
+      Number(data.totalStars), 
+      1,               
+      data.wrongWords
+    ]);
+    return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+    
+  } catch (err) {
+    return ContentService.createTextOutput("Error").setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+// ==========================================
+// ฟังก์ชันเสริมสำหรับดึงข้อมูลโจทย์ถาม-ตอบประโยคสนทนา (QA Conversation)
+// โดยไม่ไปทับซ้อนกับฟังก์ชัน doGet เดิม
+// ==========================================
+
+function getQAConversationsData() {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    // ชื่อแท็บชีตตามภาพของคุณ: ประโยคภาษาอังกฤษถามตอบ
+    var sheet = ss.getSheetByName("ประโยคภาษาอังกฤษถามตอบ");
+    
+    if (!sheet) {
+      return []; // หากไม่พบชีตนี้ ให้คืนค่าว่างเปล่าเพื่อป้องกันเว็บพัง
+    }
+    
+    var data = sheet.getDataRange().getValues();
+    var qaList = [];
+    
+    // เริ่มอ่านจากแถวที่ 2 (ข้ามหัวตารางแถวที่ 1)
+    // โครงสร้างคอลัมน์:
+    // A (0) = Question, B (1) = Question Pronunciation, C (2) = Question Translation
+    // D (3) = Answer, E (4) = Answer Pronunciation, F (5) = Answer Translation
+    for (var i = 1; i < data.length; i++) {
+      var q = data[i][0];
+      var a = data[i][3];
+      
+      if (q && a) { // ตรวจสอบว่ามีข้อมูลคำถามและคำตอบครบถ้วน
+        qaList.push({
+          Question: String(q).trim(),
+          Question_Pronunciation: data[i][1] ? String(data[i][1]).trim() : "",
+          Question_Translation: data[i][2] ? String(data[i][2]).trim() : "",
+          Answer: String(a).trim(),
+          Answer_Pronunciation: data[i][4] ? String(data[i][4]).trim() : "",
+          Answer_Translation: data[i][5] ? String(data[i][5]).trim() : ""
+        });
+      }
+    }
+    
+    return qaList;
+  } catch (error) {
+    console.error("Error reading QA sheet: " + error.toString());
+    return [];
+  }
+}
